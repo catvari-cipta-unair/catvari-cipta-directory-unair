@@ -1,6 +1,6 @@
 ```html
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,15 +24,15 @@
                     colors: {
                         navy: {
                             950: '#061224',
-                            900: '#0B1E3B',
-                            800: '#15315B',
-                            700: '#21477D',
+                            900: '#0F2544',
+                            800: '#132D52',
+                            700: '#1E437A',
                         },
                         snow: {
                             50: '#F8FBFE',
-                            100: '#F4F8FB',
-                            200: '#E5EEF6',
-                            300: '#CBDCEB',
+                            100: '#F0F6FC',
+                            200: '#E2EDF8',
+                            300: '#C8DCF0',
                         },
                         brand: {
                             orange: '#F97316',
@@ -46,22 +46,22 @@
     </script>
     <style>
         body {
-            background-color: #F4F8FB;
-            color: #0B1E3B;
+            background-color: #F0F6FC;
+            color: #0F2544;
         }
         .book-cover-shadow {
-            box-shadow: inset 5px 0 10px rgba(6, 18, 36, 0.35), 0 10px 20px -5px rgba(11, 30, 59, 0.16);
+            box-shadow: inset 5px 0 10px rgba(6, 18, 36, 0.35), 0 10px 20px -5px rgba(15, 37, 68, 0.16);
         }
         ::-webkit-scrollbar { width: 7px; height: 7px; }
-        ::-webkit-scrollbar-track { background: #F4F8FB; }
-        ::-webkit-scrollbar-thumb { background: #21477D; border-radius: 9999px; }
+        ::-webkit-scrollbar-track { background: #F0F6FC; }
+        ::-webkit-scrollbar-thumb { background: #1E437A; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #F97316; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white">
 
     <!-- ===================================================================== -->
-    <!-- RUANG KURATOR & DEVELOPER CONSOLE BAR (TERSEMBUNYI DARI PUBLIK)       -->
+    <!-- RUANG KURATOR & DEVELOPER BAR (TERSEMBUNYI DARI PUBLIK)               -->
     <!-- ===================================================================== -->
     <div id="curatorBar" class="hidden bg-navy-950 text-white border-b-2 border-brand-orange sticky top-0 z-50 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
@@ -74,20 +74,25 @@
                         <span class="font-display font-extrabold text-xs sm:text-sm tracking-wide">RUANG KURATOR & DEVELOPER</span>
                         <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Firebase Cloud Aktif
+                            Cloud Sync Aktif
                         </span>
                     </div>
-                    <p class="text-[11px] text-snow-300">Menu Manajemen Terpadu: Buku, Cover, Katalog Layanan, CSV & Pengaturan PIN</p>
+                    <p class="text-[11px] text-snow-300">Kelola Buku, Layanan, Tim Penyusun, Kontak Footer & Keamanan PIN</p>
                 </div>
             </div>
 
-            <!-- Semua Menu Editor & Developer Langsung Tersedia di Satu Tempat -->
             <div class="flex flex-wrap items-center gap-2">
                 <button onclick="openBookModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold transition shadow cursor-pointer">
                     <i class="fa-solid fa-book-medical"></i> + Tambah Buku
                 </button>
                 <button onclick="openServiceModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition shadow cursor-pointer">
                     <i class="fa-solid fa-layer-group"></i> + Tambah Layanan
+                </button>
+                <button onclick="openTeamEditorModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow cursor-pointer">
+                    <i class="fa-solid fa-users-gear"></i> Edit Tim Penyusun
+                </button>
+                <button onclick="openFooterEditorModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition shadow cursor-pointer">
+                    <i class="fa-solid fa-address-card"></i> Edit Footer & Kontak
                 </button>
                 <button onclick="openModal('unifiedToolsModal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 text-xs font-semibold transition cursor-pointer">
                     <i class="fa-solid fa-sliders text-brand-orange"></i> Menu Data, CSV & Ganti PIN
@@ -107,16 +112,22 @@
             <div class="flex items-center gap-3">
                 <span class="inline-flex items-center gap-1.5 font-semibold text-white">
                     <i class="fa-solid fa-certificate text-brand-orange"></i>
-                    Anggota Resmi IKAPI No. 394/JTI/2024
+                    <span id="topBarIkapiText">Anggota Resmi IKAPI No. 394/JTI/2024</span>
                 </span>
                 <span class="hidden md:inline text-navy-700">|</span>
                 <span class="hidden md:inline text-snow-200">Layanan Penerbitan Buku Ilmiah, Monograf, Konversi Karya Ilmiah & HaKI</span>
             </div>
-            <a href="https://wa.me/6282229525352?text=Halo%20Redaksi%20Penerbit%20Catvari%20Cipta,%20saya%20ingin%20berkonsultasi%20mengenai%20katalog%20buku%20dan%20layanan%20penerbitan." target="_blank" rel="noopener"
-               class="inline-flex items-center gap-1.5 text-white hover:text-brand-orange font-semibold transition">
-                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-                <span>WhatsApp Resmi: +62 822-2952-5352</span>
-            </a>
+            <div class="flex items-center gap-4">
+                <a id="topBarEmailLink" href="mailto:admin@catvarikarya.com" class="hidden sm:inline-flex items-center gap-1.5 text-snow-200 hover:text-brand-orange font-medium transition">
+                    <i class="fa-regular fa-envelope text-brand-orange"></i>
+                    <span id="topBarEmailText">admin@catvarikarya.com</span>
+                </a>
+                <a id="topBarWaLink" href="https://wa.me/6282229525352?text=Halo%20Redaksi%20Penerbit%20Catvari%20Cipta,%20saya%20ingin%20berkonsultasi%20mengenai%20katalog%20buku%20dan%20layanan%20penerbitan." target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1.5 text-white hover:text-brand-orange font-semibold transition">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                    <span id="topBarWaText">+62 822-2952-5352</span>
+                </a>
+            </div>
         </div>
     </div>
 
@@ -132,7 +143,7 @@
                          onerror="this.style.display='none'; document.getElementById('svgLogoFallback').style.display='flex';">
                     <div id="svgLogoFallback" style="display:none;" class="items-center gap-2.5">
                         <svg class="h-10 w-10 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18 44C34 36 50 40 60 50C70 40 86 36 102 44V66C86 58 70 62 60 72C50 62 34 58 18 66V44Z" fill="#0B1E3B"/>
+                            <path d="M18 44C34 36 50 40 60 50C70 40 86 36 102 44V66C86 58 70 62 60 72C50 62 34 58 18 66V44Z" fill="#0F2544"/>
                             <path d="M24 36C38 30 51 34 60 43C69 34 82 30 96 36V45C82 39 69 43 60 52C51 43 38 39 24 45V36Z" fill="#BAE6FD"/>
                             <ellipse cx="60" cy="52" rx="48" ry="26" transform="rotate(-24 60 52)" stroke="#F97316" stroke-width="7.5" stroke-linecap="round"/>
                         </svg>
@@ -278,8 +289,11 @@
                             Pendampingan penerbitan naskah ilmiah ber-ISBN Perpusnas RI, konversi skripsi/tesis/disertasi menjadi buku referensi, penyusunan buku ajar, hingga pencatatan HaKI resmi DJKI.
                         </p>
                     </div>
-                    <div id="curatorAddServiceBtnWrapper" class="hidden shrink-0">
-                        <button onclick="openServiceModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold shadow-lg transition cursor-pointer">
+                    <div id="curatorAddServiceBtnWrapper" class="hidden shrink-0 flex flex-wrap gap-2">
+                        <button onclick="seedInitialServicesOnly()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg transition cursor-pointer">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Isi Paket Layanan Awal
+                        </button>
+                        <button onclick="openServiceModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs sm:text-sm font-bold shadow-lg transition cursor-pointer">
                             <i class="fa-solid fa-plus"></i> Tambah Paket Layanan
                         </button>
                     </div>
@@ -302,7 +316,7 @@
                     </span>
                     <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Lokasi Kantor Redaksi & Titik Layanan</h2>
                     <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-                        Kunjungi kantor redaksi maupun titik layanan operasional Penerbit Catvari Cipta di Surabaya, Sidoarjo, dan Gresik, atau hubungi tim redaksi secara daring melalui WhatsApp.
+                        Kunjungi kantor redaksi maupun titik layanan operasional Penerbit Catvari Cipta di Surabaya, Sidoarjo, dan Gresik, atau hubungi tim redaksi secara daring melalui WhatsApp dan Email resmi.
                     </p>
                 </div>
             </div>
@@ -317,7 +331,7 @@
                                 <span id="branchBadgeText" class="inline-block px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold mb-1">Kantor Pusat & Redaksi</span>
                                 <h3 id="branchTitleText" class="font-display font-bold text-base sm:text-lg text-navy-900">Kantor Pusat & Redaksi Surabaya</h3>
                             </div>
-                            <a id="branchExternalMapBtn" href="https://maps.google.com/?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur" target="_blank" rel="noopener"
+                            <a id="branchExternalMapBtn" href="https://maps.google.com/?q=Jl.+Medokan+Asri+Tengah+IV+No.+2,+Medokan+Ayu,+Rungkut,+Surabaya" target="_blank" rel="noopener"
                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold transition shadow-xs">
                                 <i class="fa-solid fa-diamond-turn-right"></i> Buka Google Maps
                             </a>
@@ -325,7 +339,7 @@
 
                         <div class="w-full h-72 sm:h-96 bg-snow-200">
                             <iframe id="branchGoogleMapFrame"
-                                    src="https://maps.google.com/maps?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                                    src="https://maps.google.com/maps?q=Jl.+Medokan+Asri+Tengah+IV+No.+2,+Medokan+Ayu,+Rungkut,+Surabaya&t=&z=15&ie=UTF8&iwloc=&output=embed"
                                     class="w-full h-full border-0"
                                     loading="lazy"
                                     referrerpolicy="no-referrer-when-downgrade"
@@ -338,10 +352,10 @@
                                 <i class="fa-solid fa-location-dot text-brand-orange mt-1"></i>
                                 <div>
                                     <span class="font-semibold text-navy-900 block">Alamat Lengkap:</span>
-                                    <span id="branchAddressText" class="text-slate-600">Jl. Kapasari, Kec. Genteng, Kota Surabaya, Jawa Timur 60273</span>
+                                    <span id="branchAddressText" class="text-slate-600">Jl. Medokan Asri Tengah IV No. 2, Medokan Ayu, Kec. Rungkut, Surabaya, Jawa Timur</span>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-snow-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-snow-200">
                                 <div class="flex items-center gap-2.5">
                                     <i class="fa-regular fa-clock text-navy-700"></i>
                                     <div>
@@ -352,8 +366,15 @@
                                 <div class="flex items-center gap-2.5">
                                     <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
                                     <div>
-                                        <span class="text-xs text-slate-500 block">WhatsApp Redaksi Resmi</span>
-                                        <a href="https://wa.me/6282229525352" target="_blank" rel="noopener" class="text-xs font-bold text-navy-900 hover:text-brand-orange">+62 822-2952-5352</a>
+                                        <span class="text-xs text-slate-500 block">WhatsApp Resmi</span>
+                                        <a id="branchWaLink" href="https://wa.me/6282229525352" target="_blank" rel="noopener" class="text-xs font-bold text-navy-900 hover:text-brand-orange">+62 822-2952-5352</a>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <i class="fa-regular fa-envelope text-brand-orange text-base"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-500 block">Email Resmi</span>
+                                        <a id="branchEmailLink" href="mailto:admin@catvarikarya.com" class="text-xs font-bold text-navy-900 hover:text-brand-orange">admin@catvarikarya.com</a>
                                     </div>
                                 </div>
                             </div>
@@ -364,31 +385,44 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- TAB 4: TIM PENYUSUN (KELOMPOK 01 IIP UNAIR)                       -->
+        <!-- TAB 4: TIM PENYUSUN (KELOMPOK 01 IIP UNAIR — EDIT & SAVE DINAMIS) -->
         <!-- ================================================================= -->
         <section id="view-tim" class="tab-view hidden">
             <div class="bg-navy-900 text-white py-12 border-b border-navy-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
-                        Proyek Luaran Mata Kuliah Kajian Publikasi & HaKI
-                    </span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Tim Penyusun Direktori — Kelompok 01</h2>
-                    <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-                        Portal Direktori E-Katalog Bibliografis & Layanan Penerbit Catvari Cipta ini dirancang dan dikurasi oleh <strong>Kelompok 01</strong> Program Studi Ilmu Informasi dan Perpustakaan, FISIP Universitas Airlangga.
-                    </p>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
+                            Proyek Luaran Mata Kuliah Kajian Publikasi & HaKI
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Tim Penyusun Direktori — Kelompok 01</h2>
+                        <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
+                            Portal Direktori E-Katalog Bibliografis & Layanan Penerbit Catvari Cipta ini dirancang dan dikurasi oleh <strong>Kelompok 01</strong> Program Studi Ilmu Informasi dan Perpustakaan, FISIP Universitas Airlangga.
+                        </p>
+                    </div>
+                    <!-- Tombol Edit & Save Tim Penyusun saat Mode Kurator Aktif -->
+                    <div id="curatorTeamActionWrapper" class="hidden shrink-0">
+                        <button onclick="openTeamEditorModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs sm:text-sm font-bold shadow-lg transition cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit & Save Tim Penyusun
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                 <div class="bg-white rounded-2xl border border-snow-300 p-6 sm:p-8 shadow-sm">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-snow-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-snow-200">
                         <div>
                             <h3 class="font-display text-lg sm:text-xl font-extrabold text-navy-900">Susunan Anggota Kelompok 01 & Pembagian Tugas</h3>
                             <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ilmu Informasi dan Perpustakaan — Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Airlangga</p>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-snow-100 text-navy-900 text-xs font-bold border border-snow-300 self-start">
-                            <i class="fa-solid fa-users text-brand-orange"></i> 5 Anggota Tim
-                        </span>
+                        <div class="flex items-center gap-2 self-start">
+                            <span id="teamCountBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-snow-100 text-navy-900 text-xs font-bold border border-snow-300">
+                                <i class="fa-solid fa-users text-brand-orange"></i> 5 Anggota Tim
+                            </span>
+                            <button id="tableEditTeamBtn" onclick="openTeamEditorModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-navy-900 hover:bg-brand-orange text-white text-xs font-bold transition cursor-pointer">
+                                <i class="fa-solid fa-pen"></i> Edit Tim
+                            </button>
+                        </div>
                     </div>
 
                     <div class="overflow-x-auto">
@@ -401,53 +435,7 @@
                                     <th class="py-3.5 px-4 rounded-tr-xl">Bagian & Peran yang Dikerjakan</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-snow-200 text-sm">
-                                <tr class="bg-brand-orangeLight/50 hover:bg-brand-orangeLight/80 transition">
-                                    <td class="py-4 px-4 font-bold text-navy-900">1</td>
-                                    <td class="py-4 px-4">
-                                        <span class="font-bold text-navy-900 block sm:inline">Aisya Diha Octaviani</span>
-                                        <span class="inline-flex items-center gap-1 mt-1 sm:mt-0 sm:ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-orange text-white shadow-2xs">
-                                            <i class="fa-solid fa-code text-[9px]"></i> Lead Developer
-                                        </span>
-                                    </td>
-                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231116</td>
-                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
-                                        Perancangan sistem web, pengembangan portal direktori, integrasi basis data Cloud Firestore, serta kurasi dan input koleksi buku beserta gambar sampul.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-4 px-4 font-bold text-navy-900">2</td>
-                                    <td class="py-4 px-4 font-bold text-navy-900">Aurallia Titania Agnes</td>
-                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231095</td>
-                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
-                                        Desain katalog, kurator data bibliografis, serta input koleksi buku beserta gambar sampul terbitan.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-4 px-4 font-bold text-navy-900">3</td>
-                                    <td class="py-4 px-4 font-bold text-navy-900">Belinda Nurul Maulidiyah</td>
-                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231032</td>
-                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
-                                        Desain katalog, kurator data bibliografis, serta input koleksi buku beserta gambar sampul terbitan.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-4 px-4 font-bold text-navy-900">4</td>
-                                    <td class="py-4 px-4 font-bold text-navy-900">Annas Alvianto Eka</td>
-                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">072111633092</td>
-                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
-                                        Kurator data bibliografis, validasi metadata ISBN & klasifikasi DDC, serta input koleksi dan katalog layanan.
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-4 px-4 font-bold text-navy-900">5</td>
-                                    <td class="py-4 px-4 font-bold text-navy-900">Aulia Anastasya</td>
-                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231077</td>
-                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
-                                        Kurator data bibliografis, validasi metadata terbitan, serta observasi lapangan profil penerbit.
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <tbody id="teamTableBody" class="divide-y divide-snow-200 text-sm"></tbody>
                         </table>
                     </div>
                 </div>
@@ -457,21 +445,54 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- FOOTER                                                                -->
+    <!-- FOOTER (MEMPERTAHANKAN SEMUA ELEMEN LAMA + EMAIL + TOMBOL EDIT/SAVE)  -->
     <!-- ===================================================================== -->
     <footer class="bg-navy-950 text-snow-200 border-t border-navy-800 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <!-- Bar Edit Footer Khusus Kurator/Developer -->
+            <div id="curatorFooterBar" class="hidden mb-6 p-3.5 rounded-xl bg-navy-900 border border-brand-orange/60 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs text-snow-100">
+                    <i class="fa-solid fa-circle-info text-brand-orange"></i>
+                    <span><strong>Mode Developer Aktif:</strong> Anda dapat mengedit deskripsi penerbit, nomor WhatsApp, alamat email, alamat kantor, maupun susunan anggota footer di bawah ini secara langsung.</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="openFooterEditorModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square"></i> Edit & Save Info Footer
+                    </button>
+                    <button onclick="openTeamEditorModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-white border border-navy-600 text-xs font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-users-gear text-brand-orange"></i> Edit Daftar Anggota
+                    </button>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-navy-800">
+                <!-- Kolom 1: Identitas Penerbit, Deskripsi, WhatsApp, Email & Alamat -->
                 <div>
-                    <h4 class="font-display font-bold text-white text-base mb-2">Penerbit Catvari Cipta</h4>
-                    <p class="text-xs text-snow-300 leading-relaxed mb-3">
+                    <h4 id="footerCol1Title" class="font-display font-bold text-white text-base mb-2">Penerbit Catvari Cipta</h4>
+                    <p id="footerCol1Desc" class="text-xs text-snow-300 leading-relaxed mb-3.5">
                         Anggota IKAPI No. 394/JTI/2024. Mitra penerbitan buku ajar, referensi ilmiah, monograf, konversi skripsi/tesis/disertasi, dan pengurusan HaKI.
                     </p>
-                    <a href="https://wa.me/6282229525352" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-brand-orange transition">
-                        <i class="fa-brands fa-whatsapp text-sm"></i> +62 822-2952-5352
-                    </a>
+                    <div class="space-y-2 text-xs">
+                        <div>
+                            <a id="footerWaLink" href="https://wa.me/6282229525352" target="_blank" rel="noopener" class="inline-flex items-center gap-2 font-semibold text-emerald-400 hover:text-brand-orange transition">
+                                <i class="fa-brands fa-whatsapp text-sm w-4 text-center"></i>
+                                <span id="footerWaText">+62 822-2952-5352</span>
+                            </a>
+                        </div>
+                        <div>
+                            <a id="footerEmailLink" href="mailto:admin@catvarikarya.com" class="inline-flex items-center gap-2 font-semibold text-sky-300 hover:text-brand-orange transition">
+                                <i class="fa-regular fa-envelope text-sm w-4 text-center text-brand-orange"></i>
+                                <span id="footerEmailText">admin@catvarikarya.com</span>
+                            </a>
+                        </div>
+                        <div class="flex items-start gap-2 text-snow-300 pt-0.5">
+                            <i class="fa-solid fa-location-dot text-brand-orange mt-0.5 w-4 text-center shrink-0"></i>
+                            <span id="footerAddressText">Jl. Medokan Asri Tengah IV No. 2, Medokan Ayu, Kec. Rungkut, Surabaya, Jawa Timur</span>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Kolom 2: Navigasi Direktori (Tetap Utuh) -->
                 <div>
                     <h4 class="font-display font-bold text-white text-base mb-2">Navigasi Direktori</h4>
                     <ul class="space-y-1.5 text-xs">
@@ -482,20 +503,15 @@
                     </ul>
                 </div>
 
+                <!-- Kolom 3: Kelompok 01 — IIP FISIP UNAIR (Dinamis & Tersinkronisasi) -->
                 <div>
-                    <h4 class="font-display font-bold text-white text-base mb-2">Kelompok 01 — IIP FISIP UNAIR</h4>
-                    <ol class="text-xs text-snow-300 space-y-1 list-decimal list-inside">
-                        <li><strong class="text-white">Aisya Diha Octaviani</strong> (177231116) — <span class="text-brand-orange font-semibold">Lead Developer</span></li>
-                        <li><strong class="text-white">Aurallia Titania Agnes</strong> (177231095)</li>
-                        <li><strong class="text-white">Belinda Nurul Maulidiyah</strong> (177231032)</li>
-                        <li><strong class="text-white">Annas Alvianto Eka</strong> (072111633092)</li>
-                        <li><strong class="text-white">Aulia Anastasya</strong> (177231077)</li>
-                    </ol>
+                    <h4 id="footerCol3Title" class="font-display font-bold text-white text-base mb-2">Kelompok 01 — IIP FISIP UNAIR</h4>
+                    <ol id="footerTeamList" class="text-xs text-snow-300 space-y-1 list-decimal list-inside"></ol>
                 </div>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-snow-300">
-                <p>&copy; 2026 Direktori E-Katalog Bibliografis Penerbit Catvari Cipta — Kelompok 01 IIP UNAIR.</p>
+                <p id="footerCopyrightText">&copy; 2026 Direktori E-Katalog Bibliografis Penerbit Catvari Cipta — Kelompok 01 IIP UNAIR.</p>
                 <button onclick="openPinLoginModal()" class="inline-flex items-center gap-1.5 text-snow-300/75 hover:text-brand-orange transition cursor-pointer">
                     <i class="fa-solid fa-lock text-[10px]"></i>
                     <span>Portal Kurator & Developer</span>
@@ -503,6 +519,106 @@
             </div>
         </div>
     </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL A: EDIT & SAVE TIM PENYUSUN (KELOMPOK 01)                       -->
+    <!-- ===================================================================== -->
+    <div id="teamEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-3xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-users-gear text-brand-orange"></i>
+                    <h3 class="font-display font-bold text-base">Edit & Save Susunan Tim Penyusun (Kelompok 01)</h3>
+                </div>
+                <button onclick="closeModal('teamEditorModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
+                <p class="text-xs text-slate-600 bg-snow-100 p-3 rounded-xl border border-snow-200">
+                    Perubahan yang disimpan di sini akan otomatis memperbarui tabel di halaman <strong>Tim Penyusun</strong> sekaligus daftar anggota di bagian <strong>Footer</strong> website secara real-time.
+                </p>
+
+                <div id="teamEditorRowsContainer" class="space-y-3"></div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-snow-200">
+                    <button type="button" onclick="addTeamEditorRow()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-snow-100 hover:bg-snow-200 text-navy-900 border border-snow-300 text-xs font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-user-plus text-brand-orange"></i> + Tambah Anggota
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeModal('teamEditorModal')" class="px-4 py-2.5 rounded-xl bg-snow-100 hover:bg-snow-200 text-navy-900 text-xs font-semibold cursor-pointer">
+                            Batal
+                        </button>
+                        <button type="button" onclick="saveTeamMembersToCloud()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold shadow transition cursor-pointer">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan Tim
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL B: EDIT & SAVE INFO FOOTER & KONTAK RESMI                       -->
+    <!-- ===================================================================== -->
+    <div id="footerEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-address-card text-brand-orange"></i>
+                    <h3 class="font-display font-bold text-base">Edit & Save Info Footer, Email & Kontak</h3>
+                </div>
+                <button onclick="closeModal('footerEditorModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form onsubmit="saveFooterInfoToCloud(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1">Judul Kolom Penerbit *</label>
+                    <input type="text" id="editFooterTitleInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1">Deskripsi & Nomor Anggota IKAPI *</label>
+                    <textarea id="editFooterDescInput" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Nomor WhatsApp Resmi (628...) *</label>
+                        <input type="text" id="editFooterWaNumberInput" required placeholder="6282229525352" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Tampilan Nomor WhatsApp *</label>
+                        <input type="text" id="editFooterWaDisplayInput" required placeholder="+62 822-2952-5352" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1">Alamat Email Resmi *</label>
+                    <input type="email" id="editFooterEmailInput" required placeholder="admin@catvarikarya.com" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1">Alamat Kantor Operasional *</label>
+                    <input type="text" id="editFooterAddressInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Judul Kolom Kelompok *</label>
+                        <input type="text" id="editFooterGroupTitleInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Teks Hak Cipta Bawah *</label>
+                        <input type="text" id="editFooterCopyrightInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-snow-200 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('footerEditorModal')" class="px-4 py-2.5 rounded-xl bg-snow-100 hover:bg-snow-200 text-navy-900 font-semibold cursor-pointer">Batal</button>
+                    <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold shadow cursor-pointer">
+                        <i class="fa-solid fa-floppy-disk"></i> Simpan Footer & Kontak
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- MODAL 1: MENU TERPADU DATA, CSV & GANTI PIN DEVELOPER                 -->
@@ -520,15 +636,21 @@
             </div>
 
             <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto text-sm">
-                <!-- 1. Quick Actions: Tambah Data & Sinkronisasi Awal -->
+                <!-- 1. Quick Actions -->
                 <div class="bg-snow-100 p-4 rounded-2xl border border-snow-300 space-y-3">
-                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">1. Input Koleksi & Inisialisasi Database Cloud</h4>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">1. Input Koleksi, Layanan, Tim & Footer</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <button onclick="closeModal('unifiedToolsModal'); openBookModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs shadow transition cursor-pointer">
                             <i class="fa-solid fa-book-medical"></i> + Tambah Buku & Foto Cover
                         </button>
                         <button onclick="closeModal('unifiedToolsModal'); openServiceModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow transition cursor-pointer">
                             <i class="fa-solid fa-layer-group"></i> + Tambah Katalog Layanan
+                        </button>
+                        <button onclick="closeModal('unifiedToolsModal'); openTeamEditorModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow transition cursor-pointer">
+                            <i class="fa-solid fa-users-gear"></i> Edit & Save Tim Penyusun
+                        </button>
+                        <button onclick="closeModal('unifiedToolsModal'); openFooterEditorModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow transition cursor-pointer">
+                            <i class="fa-solid fa-address-card"></i> Edit & Save Footer & Email
                         </button>
                         <button onclick="seedInitialAllData()" class="sm:col-span-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition cursor-pointer">
                             <i class="fa-solid fa-database"></i> Isi Data Awal Sekaligus (12 Buku + 6 Paket Layanan Catvari Cipta)
@@ -821,12 +943,12 @@
             measurementId: "G-V6V7SV7RE3"
         };
 
-        const OFFICIAL_WA = "6282229525352";
-
         let db = null;
         let booksRef = null;
         let servicesRef = null;
         let securityDocRef = null;
+        let teamDocRef = null;
+        let footerDocRef = null;
         let offlineMode = false;
 
         try {
@@ -835,9 +957,58 @@
             booksRef = collection(db, "catvari_books");
             servicesRef = collection(db, "catvari_services");
             securityDocRef = doc(db, "catvari_settings", "security");
+            teamDocRef = doc(db, "catvari_settings", "team");
+            footerDocRef = doc(db, "catvari_settings", "footerInfo");
         } catch (e) {
             offlineMode = true;
         }
+
+        // =====================================================================
+        // DEFAULT DATA (BOOKS, SERVICES, TEAM & FOOTER INFO)
+        // =====================================================================
+        const DEFAULT_TEAM_MEMBERS = [
+            {
+                name: "Aisya Diha Octaviani",
+                nim: "177231116",
+                badge: "Lead Developer",
+                role: "Perancangan sistem web, pengembangan portal direktori, integrasi basis data Cloud Firestore, serta kurasi dan input koleksi buku beserta gambar sampul."
+            },
+            {
+                name: "Aurallia Titania Agnes",
+                nim: "177231095",
+                badge: "",
+                role: "Desain katalog, kurator data bibliografis, serta input koleksi buku beserta gambar sampul terbitan."
+            },
+            {
+                name: "Belinda Nurul Maulidiyah",
+                nim: "177231032",
+                badge: "",
+                role: "Desain katalog, kurator data bibliografis, serta input koleksi buku beserta gambar sampul terbitan."
+            },
+            {
+                name: "Annas Alvianto Eka",
+                nim: "072111633092",
+                badge: "",
+                role: "Kurator data bibliografis, validasi metadata ISBN & klasifikasi DDC, serta input koleksi dan katalog layanan."
+            },
+            {
+                name: "Aulia Anastasya",
+                nim: "177231077",
+                badge: "",
+                role: "Kurator data bibliografis, validasi metadata terbitan, serta observasi lapangan profil penerbit."
+            }
+        ];
+
+        const DEFAULT_FOOTER_INFO = {
+            title: "Penerbit Catvari Cipta",
+            description: "Anggota IKAPI No. 394/JTI/2024. Mitra penerbitan buku ajar, referensi ilmiah, monograf, konversi skripsi/tesis/disertasi, dan pengurusan HaKI.",
+            waNumber: "6282229525352",
+            waDisplay: "+62 822-2952-5352",
+            email: "admin@catvarikarya.com",
+            address: "Jl. Medokan Asri Tengah IV No. 2, Medokan Ayu, Kec. Rungkut, Surabaya, Jawa Timur",
+            groupTitle: "Kelompok 01 — IIP FISIP UNAIR",
+            copyright: "© 2026 Direktori E-Katalog Bibliografis Penerbit Catvari Cipta — Kelompok 01 IIP UNAIR."
+        };
 
         const SEED_BOOKS = [
             {
@@ -988,7 +1159,7 @@
 
         const SEED_SERVICES = [
             {
-                title: "Paket Buku ISBN",
+                title: "Paket Buku ISBN (Paket A)",
                 badge: "Paket A • Naskah Siap Terbit",
                 price: "Rp 350.000,-",
                 imageUrl: "",
@@ -1082,12 +1253,12 @@
             {
                 id: "surabaya-pusat",
                 badge: "Kantor Pusat & Redaksi",
-                title: "Kantor Pusat & Redaksi Surabaya",
-                shortDesc: "Kawasan Kapasari, Genteng — Pusat Penerbitan, Layouting & Administrasi ISBN",
-                address: "Jl. Kapasari, Kec. Genteng, Kota Surabaya, Jawa Timur 60273",
+                title: "Kantor Pusat & Redaksi Surabaya (Rungkut)",
+                shortDesc: "Jl. Medokan Asri Tengah IV No. 2, Medokan Ayu, Rungkut — Pusat Redaksi & ISBN",
+                address: "Jl. Medokan Asri Tengah IV No. 2, Medokan Ayu, Kec. Rungkut, Surabaya, Jawa Timur",
                 hours: "Senin – Sabtu, 08.00 – 17.00 WIB",
-                embedUrl: "https://maps.google.com/maps?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur&t=&z=15&ie=UTF8&iwloc=&output=embed",
-                gmapsUrl: "https://maps.google.com/?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur"
+                embedUrl: "https://maps.google.com/maps?q=Jl.+Medokan+Asri+Tengah+IV+No.+2,+Medokan+Ayu,+Rungkut,+Surabaya&t=&z=15&ie=UTF8&iwloc=&output=embed",
+                gmapsUrl: "https://maps.google.com/?q=Jl.+Medokan+Asri+Tengah+IV+No.+2,+Medokan+Ayu,+Rungkut,+Surabaya"
             },
             {
                 id: "surabaya-unesa",
@@ -1121,14 +1292,22 @@
             }
         ];
 
+        // =====================================================================
+        // STATE & LOCAL STORAGE FALLBACK KEYS
+        // =====================================================================
+        const LS_BOOKS = "catvari_books_cache_v5";
+        const LS_SERVICES = "catvari_services_cache_v5";
+        const LS_TEAM = "catvari_team_cache_v5";
+        const LS_FOOTER = "catvari_footer_cache_v5";
+
         let booksList = [];
         let servicesList = [];
+        let teamMembers = JSON.parse(localStorage.getItem(LS_TEAM) || "null") || [...DEFAULT_TEAM_MEMBERS];
+        let footerInfo = { ...DEFAULT_FOOTER_INFO, ...(JSON.parse(localStorage.getItem(LS_FOOTER) || "null") || {}) };
         let activeSubject = "Semua Subjek";
         let curatorActive = false;
         let activeCuratorPin = localStorage.getItem("catvari_custom_pin") || "2026";
-
-        const LS_BOOKS = "catvari_books_cache_v4";
-        const LS_SERVICES = "catvari_services_cache_v4";
+        let tempTeamDraft = [];
 
         function getSubjectPalette(subject) {
             const palettes = {
@@ -1143,6 +1322,233 @@
             };
             return palettes[subject] || { grad: "from-navy-950 to-navy-800", pill: "bg-snow-100 text-navy-900 border-snow-300" };
         }
+
+        // =====================================================================
+        // RENDER TEAM & FOOTER INFO (DYNAMIC & SYNCHRONIZED)
+        // =====================================================================
+        function renderTeamAndFooter() {
+            // 1. Render Tab Tim Penyusun Table
+            const tbody = document.getElementById("teamTableBody");
+            const countBadge = document.getElementById("teamCountBadge");
+            if (countBadge) {
+                countBadge.innerHTML = `<i class="fa-solid fa-users text-brand-orange"></i> ${teamMembers.length} Anggota Tim`;
+            }
+
+            if (tbody) {
+                tbody.innerHTML = teamMembers.map((m, idx) => {
+                    const isLead = m.badge && m.badge.trim() !== "";
+                    return `
+                        <tr class="${isLead ? "bg-brand-orangeLight/50 hover:bg-brand-orangeLight/80" : "hover:bg-snow-50"} transition">
+                            <td class="py-4 px-4 font-bold text-navy-900">${idx + 1}</td>
+                            <td class="py-4 px-4">
+                                <span class="font-bold text-navy-900 block sm:inline">${m.name}</span>
+                                ${isLead ? `
+                                    <span class="inline-flex items-center gap-1 mt-1 sm:mt-0 sm:ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-orange text-white shadow-2xs">
+                                        <i class="fa-solid fa-code text-[9px]"></i> ${m.badge}
+                                    </span>
+                                ` : ""}
+                            </td>
+                            <td class="py-4 px-4 font-mono font-semibold text-navy-800">${m.nim}</td>
+                            <td class="py-4 px-4 text-slate-700 leading-relaxed">${m.role}</td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            // 2. Render Footer Kolom 3 (Daftar Kelompok 01)
+            const footerList = document.getElementById("footerTeamList");
+            if (footerList) {
+                footerList.innerHTML = teamMembers.map(m => {
+                    const isLead = m.badge && m.badge.trim() !== "";
+                    return `
+                        <li>
+                            <strong class="text-white">${m.name}</strong> (${m.nim})${isLead ? ` — <span class="text-brand-orange font-semibold">${m.badge}</span>` : ""}
+                        </li>
+                    `;
+                }).join("");
+            }
+
+            // 3. Render Footer Kolom 1, Top Bar & Lokasi Contacts
+            const waClean = (footerInfo.waNumber || "6282229525352").replace(/[^0-9]/g, "");
+            const emailClean = (footerInfo.email || "admin@catvarikarya.com").trim();
+
+            document.getElementById("footerCol1Title").textContent = footerInfo.title || DEFAULT_FOOTER_INFO.title;
+            document.getElementById("footerCol1Desc").textContent = footerInfo.description || DEFAULT_FOOTER_INFO.description;
+            document.getElementById("footerWaText").textContent = footerInfo.waDisplay || DEFAULT_FOOTER_INFO.waDisplay;
+            document.getElementById("footerWaLink").href = `https://wa.me/${waClean}`;
+            document.getElementById("footerEmailText").textContent = emailClean;
+            document.getElementById("footerEmailLink").href = `mailto:${emailClean}`;
+            document.getElementById("footerAddressText").textContent = footerInfo.address || DEFAULT_FOOTER_INFO.address;
+            document.getElementById("footerCol3Title").textContent = footerInfo.groupTitle || DEFAULT_FOOTER_INFO.groupTitle;
+            document.getElementById("footerCopyrightText").textContent = footerInfo.copyright || DEFAULT_FOOTER_INFO.copyright;
+
+            // Sinkronisasi Top Bar & Tab Lokasi
+            const topWaText = document.getElementById("topBarWaText");
+            const topWaLink = document.getElementById("topBarWaLink");
+            const topEmailText = document.getElementById("topBarEmailText");
+            const topEmailLink = document.getElementById("topBarEmailLink");
+            if (topWaText) topWaText.textContent = footerInfo.waDisplay;
+            if (topWaLink) topWaLink.href = `https://wa.me/${waClean}?text=${encodeURIComponent("Halo Redaksi Penerbit Catvari Cipta, saya ingin berkonsultasi mengenai katalog buku dan layanan penerbitan.")}`;
+            if (topEmailText) topEmailText.textContent = emailClean;
+            if (topEmailLink) topEmailLink.href = `mailto:${emailClean}`;
+
+            const branchWa = document.getElementById("branchWaLink");
+            const branchEmail = document.getElementById("branchEmailLink");
+            if (branchWa) {
+                branchWa.textContent = footerInfo.waDisplay;
+                branchWa.href = `https://wa.me/${waClean}`;
+            }
+            if (branchEmail) {
+                branchEmail.textContent = emailClean;
+                branchEmail.href = `mailto:${emailClean}`;
+            }
+        }
+
+        // =====================================================================
+        // TEAM EDITOR MODAL (EDIT, ADD, REMOVE & SAVE)
+        // =====================================================================
+        window.openTeamEditorModal = function() {
+            tempTeamDraft = teamMembers.map(m => ({ ...m }));
+            renderTeamEditorRows();
+            openModal("teamEditorModal");
+        };
+
+        function renderTeamEditorRows() {
+            const container = document.getElementById("teamEditorRowsContainer");
+            container.innerHTML = tempTeamDraft.map((m, idx) => `
+                <div class="p-4 rounded-xl bg-snow-100 border border-snow-300 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-xs text-navy-900 uppercase tracking-wider">Anggota #${idx + 1}</span>
+                        <button type="button" onclick="removeTeamEditorRow(${idx})" class="text-xs text-rose-600 hover:text-rose-800 font-semibold cursor-pointer">
+                            <i class="fa-solid fa-trash-can mr-1"></i>Hapus
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-navy-800 mb-1">Nama Lengkap *</label>
+                            <input type="text" value="${(m.name || "").replace(/"/g, "&quot;")}" oninput="updateTeamDraftField(${idx}, 'name', this.value)"
+                                   class="w-full px-3 py-2 rounded-lg border border-snow-300 bg-white text-xs font-semibold focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-navy-800 mb-1">NIM *</label>
+                            <input type="text" value="${(m.nim || "").replace(/"/g, "&quot;")}" oninput="updateTeamDraftField(${idx}, 'nim', this.value)"
+                                   class="w-full px-3 py-2 rounded-lg border border-snow-300 bg-white text-xs font-mono focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-navy-800 mb-1">Label Khusus (Opsional)</label>
+                            <input type="text" value="${(m.badge || "").replace(/"/g, "&quot;")}" placeholder="Contoh: Lead Developer" oninput="updateTeamDraftField(${idx}, 'badge', this.value)"
+                                   class="w-full px-3 py-2 rounded-lg border border-snow-300 bg-white text-xs text-brand-orange font-bold focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-navy-800 mb-1">Bagian & Peran yang Dikerjakan *</label>
+                        <textarea rows="2" oninput="updateTeamDraftField(${idx}, 'role', this.value)"
+                                  class="w-full px-3 py-2 rounded-lg border border-snow-300 bg-white text-xs focus:ring-2 focus:ring-brand-orange focus:outline-none">${m.role || ""}</textarea>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        window.updateTeamDraftField = function(idx, field, val) {
+            if (tempTeamDraft[idx]) tempTeamDraft[idx][field] = val;
+        };
+
+        window.addTeamEditorRow = function() {
+            tempTeamDraft.push({ name: "", nim: "", badge: "", role: "" });
+            renderTeamEditorRows();
+        };
+
+        window.removeTeamEditorRow = function(idx) {
+            if (tempTeamDraft.length <= 1) {
+                notifyUser("Minimal harus ada 1 anggota tim.", true);
+                return;
+            }
+            tempTeamDraft.splice(idx, 1);
+            renderTeamEditorRows();
+        };
+
+        window.saveTeamMembersToCloud = async function() {
+            const cleaned = tempTeamDraft
+                .map(m => ({
+                    name: (m.name || "").trim(),
+                    nim: (m.nim || "").trim(),
+                    badge: (m.badge || "").trim(),
+                    role: (m.role || "").trim()
+                }))
+                .filter(m => m.name !== "");
+
+            if (cleaned.length === 0) {
+                notifyUser("Nama anggota tidak boleh kosong.", true);
+                return;
+            }
+
+            teamMembers = cleaned;
+            localStorage.setItem(LS_TEAM, JSON.stringify(teamMembers));
+            renderTeamAndFooter();
+
+            if (db && teamDocRef && !offlineMode) {
+                try {
+                    await setDoc(teamDocRef, { members: teamMembers, updatedAt: Date.now() }, { merge: true });
+                    closeModal("teamEditorModal");
+                    notifyUser("Susunan Tim Penyusun berhasil disimpan ke Firebase Cloud!");
+                } catch (err) {
+                    closeModal("teamEditorModal");
+                    notifyUser("Tim Penyusun tersimpan di browser lokal.");
+                }
+            } else {
+                closeModal("teamEditorModal");
+                notifyUser("Susunan Tim Penyusun berhasil disimpan!");
+            }
+        };
+
+        // =====================================================================
+        // FOOTER & CONTACT EDITOR MODAL (EDIT & SAVE)
+        // =====================================================================
+        window.openFooterEditorModal = function() {
+            document.getElementById("editFooterTitleInput").value = footerInfo.title || "";
+            document.getElementById("editFooterDescInput").value = footerInfo.description || "";
+            document.getElementById("editFooterWaNumberInput").value = footerInfo.waNumber || "";
+            document.getElementById("editFooterWaDisplayInput").value = footerInfo.waDisplay || "";
+            document.getElementById("editFooterEmailInput").value = footerInfo.email || "";
+            document.getElementById("editFooterAddressInput").value = footerInfo.address || "";
+            document.getElementById("editFooterGroupTitleInput").value = footerInfo.groupTitle || "";
+            document.getElementById("editFooterCopyrightInput").value = footerInfo.copyright || "";
+            openModal("footerEditorModal");
+        };
+
+        window.saveFooterInfoToCloud = async function(e) {
+            e.preventDefault();
+            const updated = {
+                title: document.getElementById("editFooterTitleInput").value.trim(),
+                description: document.getElementById("editFooterDescInput").value.trim(),
+                waNumber: document.getElementById("editFooterWaNumberInput").value.replace(/[^0-9]/g, ""),
+                waDisplay: document.getElementById("editFooterWaDisplayInput").value.trim(),
+                email: document.getElementById("editFooterEmailInput").value.trim(),
+                address: document.getElementById("editFooterAddressInput").value.trim(),
+                groupTitle: document.getElementById("editFooterGroupTitleInput").value.trim(),
+                copyright: document.getElementById("editFooterCopyrightInput").value.trim()
+            };
+
+            footerInfo = updated;
+            localStorage.setItem(LS_FOOTER, JSON.stringify(footerInfo));
+            renderTeamAndFooter();
+            filterCatalog();
+            renderServices();
+
+            if (db && footerDocRef && !offlineMode) {
+                try {
+                    await setDoc(footerDocRef, { ...footerInfo, updatedAt: Date.now() }, { merge: true });
+                    closeModal("footerEditorModal");
+                    notifyUser("Info Footer, Email & WhatsApp berhasil disimpan ke Cloud!");
+                } catch (err) {
+                    closeModal("footerEditorModal");
+                    notifyUser("Info Footer & Kontak tersimpan di browser lokal.");
+                }
+            } else {
+                closeModal("footerEditorModal");
+                notifyUser("Info Footer & Kontak berhasil disimpan!");
+            }
+        };
 
         // =====================================================================
         // IMAGE UPLOAD & COMPRESSION HELPER
@@ -1188,10 +1594,10 @@
         };
 
         // =====================================================================
-        // FIREBASE REAL-TIME SYNC (BOOKS, SERVICES & DYNAMIC PIN)
+        // FIREBASE REAL-TIME SYNC (BOOKS, SERVICES, TEAM, FOOTER & PIN)
         // =====================================================================
         function connectCloudFirestore() {
-            if (db && booksRef && servicesRef && securityDocRef && !offlineMode) {
+            if (db && booksRef && servicesRef && securityDocRef && teamDocRef && footerDocRef && !offlineMode) {
                 // Sync Security PIN
                 onSnapshot(securityDocRef, (docSnap) => {
                     if (docSnap.exists() && docSnap.data().pin) {
@@ -1199,6 +1605,26 @@
                         localStorage.setItem("catvari_custom_pin", activeCuratorPin);
                         const pinEl = document.getElementById("currentPinDisplay");
                         if (pinEl) pinEl.textContent = activeCuratorPin;
+                    }
+                }, () => {});
+
+                // Sync Team Members
+                onSnapshot(teamDocRef, (docSnap) => {
+                    if (docSnap.exists() && Array.isArray(docSnap.data().members) && docSnap.data().members.length > 0) {
+                        teamMembers = docSnap.data().members;
+                        localStorage.setItem(LS_TEAM, JSON.stringify(teamMembers));
+                        renderTeamAndFooter();
+                    }
+                }, () => {});
+
+                // Sync Footer & Contact Info
+                onSnapshot(footerDocRef, (docSnap) => {
+                    if (docSnap.exists()) {
+                        footerInfo = { ...DEFAULT_FOOTER_INFO, ...docSnap.data() };
+                        localStorage.setItem(LS_FOOTER, JSON.stringify(footerInfo));
+                        renderTeamAndFooter();
+                        filterCatalog();
+                        renderServices();
                     }
                 }, () => {});
 
@@ -1333,6 +1759,7 @@
         function renderBookCards(items) {
             const grid = document.getElementById("booksGridContainer");
             const empty = document.getElementById("noBooksFoundState");
+            const waClean = (footerInfo.waNumber || "6282229525352").replace(/[^0-9]/g, "");
             document.getElementById("catalogSummaryText").textContent = `Menampilkan ${items.length} dari ${booksList.length} rekaman bibliografis ber-ISBN`;
 
             if (items.length === 0) {
@@ -1410,9 +1837,9 @@
                                 <button onclick="showBookDetailModal('${book.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition cursor-pointer">
                                     <i class="fa-solid fa-circle-info text-brand-orange"></i> Detail & Sitasi
                                 </button>
-                                <a href="https://wa.me/${OFFICIAL_WA}?text=${waText}" target="_blank" rel="noopener"
+                                <a href="https://wa.me/${waClean}?text=${waText}" target="_blank" rel="noopener"
                                    class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-semibold transition"
-                                   title="Pesan Buku via WhatsApp (+62 822-2952-5352)">
+                                   title="Pesan Buku via WhatsApp (${footerInfo.waDisplay})">
                                     <i class="fa-brands fa-whatsapp text-sm"></i>
                                 </a>
                             </div>
@@ -1427,6 +1854,7 @@
             const book = booksList.find(b => b.id === bookId);
             if (!book) return;
 
+            const waClean = (footerInfo.waNumber || "6282229525352").replace(/[^0-9]/g, "");
             const apa = `${book.author}. (${book.year}). ${book.title}. Surabaya: Penerbit Catvari Cipta. ISBN ${book.isbn}.`;
             const bibtex = `@book{catvari_${book.year}_${book.id.slice(-4)},\n  author    = {${book.author}},\n  title     = {${book.title}},\n  publisher = {Penerbit Catvari Cipta},\n  address   = {Surabaya},\n  year      = {${book.year}},\n  isbn      = {${book.isbn}}\n}`;
             const waOrder = encodeURIComponent(`Halo Tim Redaksi Penerbit Catvari Cipta, saya ingin memesan buku "${book.title}" (ISBN: ${book.isbn}).`);
@@ -1489,7 +1917,7 @@
                     </div>
 
                     <div class="flex justify-end pt-2">
-                        <a href="https://wa.me/${OFFICIAL_WA}?text=${waOrder}" target="_blank" rel="noopener"
+                        <a href="https://wa.me/${waClean}?text=${waOrder}" target="_blank" rel="noopener"
                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow">
                             <i class="fa-brands fa-whatsapp text-base"></i> Pesan Buku via WhatsApp Tim Redaksi
                         </a>
@@ -1505,6 +1933,7 @@
         function renderServices() {
             const container = document.getElementById("servicesGridContainer");
             const headerBtn = document.getElementById("curatorAddServiceBtnWrapper");
+            const waClean = (footerInfo.waNumber || "6282229525352").replace(/[^0-9]/g, "");
             if (headerBtn) headerBtn.classList.toggle("hidden", !curatorActive);
 
             const sorted = [...servicesList].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
@@ -1556,7 +1985,7 @@
                         </div>
 
                         <div class="px-6 pb-6 pt-2">
-                            <a href="https://wa.me/${OFFICIAL_WA}?text=${waServiceText}" target="_blank" rel="noopener"
+                            <a href="https://wa.me/${waClean}?text=${waServiceText}" target="_blank" rel="noopener"
                                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-900 hover:bg-brand-orange text-white text-xs sm:text-sm font-semibold transition shadow-xs">
                                 <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> ${svc.ctaText || "Konsultasi Paket Ini"}
                             </a>
@@ -1619,6 +2048,19 @@
             if (params.get("admin") === "true") openPinLoginModal();
         }
 
+        function toggleCuratorControlsVisibility(show) {
+            const ids = [
+                "curatorBar",
+                "curatorTeamActionWrapper",
+                "tableEditTeamBtn",
+                "curatorFooterBar"
+            ];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.toggle("hidden", !show);
+            });
+        }
+
         window.openPinLoginModal = function() {
             if (curatorActive) {
                 openModal("unifiedToolsModal");
@@ -1635,7 +2077,7 @@
             if (entered === activeCuratorPin) {
                 curatorActive = true;
                 closeModal("pinLoginModal");
-                document.getElementById("curatorBar").classList.remove("hidden");
+                toggleCuratorControlsVisibility(true);
                 document.getElementById("siteHeader").classList.remove("top-0");
                 document.getElementById("currentPinDisplay").textContent = activeCuratorPin;
                 filterCatalog();
@@ -1648,7 +2090,7 @@
 
         window.logoutCuratorMode = function() {
             curatorActive = false;
-            document.getElementById("curatorBar").classList.add("hidden");
+            toggleCuratorControlsVisibility(false);
             document.getElementById("siteHeader").classList.add("top-0");
             filterCatalog();
             renderServices();
@@ -1708,6 +2150,26 @@
                 renderServices();
                 closeModal("unifiedToolsModal");
                 notifyUser("Data awal buku & layanan berhasil dimuat!");
+            }
+        };
+
+        window.seedInitialServicesOnly = async function() {
+            if (db && servicesRef && !offlineMode) {
+                try {
+                    const batch = writeBatch(db);
+                    SEED_SERVICES.forEach((s, idx) => {
+                        batch.set(doc(servicesRef), { ...s, createdAt: Date.now() + idx * 1000 });
+                    });
+                    await batch.commit();
+                    notifyUser("6 Paket Layanan awal berhasil ditambahkan ke Cloud!");
+                } catch (err) {
+                    notifyUser("Gagal menambahkan paket layanan awal.", true);
+                }
+            } else {
+                servicesList = SEED_SERVICES.map((s, i) => ({ ...s, id: `local-s-${i}`, createdAt: Date.now() + i * 1000 }));
+                localStorage.setItem(LS_SERVICES, JSON.stringify(servicesList));
+                renderServices();
+                notifyUser("6 Paket Layanan awal dimuat!");
             }
         };
 
@@ -2015,6 +2477,7 @@
         };
 
         window.addEventListener("DOMContentLoaded", () => {
+            renderTeamAndFooter();
             initBranches();
             connectCloudFirestore();
             checkAdminQueryParam();
