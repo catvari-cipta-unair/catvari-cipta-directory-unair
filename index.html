@@ -1,5 +1,6 @@
+```html
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +10,7 @@
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
@@ -22,17 +23,16 @@
                     },
                     colors: {
                         navy: {
-                            950: '#061226',
-                            900: '#0A1E3F',
-                            800: '#0F2952',
-                            700: '#173B73',
-                            600: '#1E4E96',
+                            950: '#061224',
+                            900: '#0B1E3B',
+                            800: '#15315B',
+                            700: '#21477D',
                         },
                         snow: {
-                            50: '#F7FBFF',
-                            100: '#F0F7FF',
-                            200: '#E0F0FF',
-                            300: '#C2E0FF',
+                            50: '#F8FBFE',
+                            100: '#F4F8FB',
+                            200: '#E5EEF6',
+                            300: '#CBDCEB',
                         },
                         brand: {
                             orange: '#F97316',
@@ -46,62 +46,53 @@
     </script>
     <style>
         body {
-            background-color: #F0F7FF;
-            color: #0A1E3F;
+            background-color: #F4F8FB;
+            color: #0B1E3B;
         }
-        .glass-header {
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
+        .book-cover-shadow {
+            box-shadow: inset 5px 0 10px rgba(6, 18, 36, 0.35), 0 10px 20px -5px rgba(11, 30, 59, 0.16);
         }
-        .book-spine-shadow {
-            box-shadow: inset 6px 0 12px rgba(6, 18, 38, 0.28), 0 10px 25px -5px rgba(10, 30, 63, 0.12);
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #F0F7FF; }
-        ::-webkit-scrollbar-thumb { background: #173B73; border-radius: 9999px; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F4F8FB; }
+        ::-webkit-scrollbar-thumb { background: #21477D; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #F97316; }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-brand-orange selection:text-white">
 
     <!-- ===================================================================== -->
-    <!-- CURATOR & DEVELOPER CONSOLE BAR (TERSEMBUNYI DARI PENGUNJUNG PUBLIK)   -->
-    <!-- Hanya aktif via ?admin=true atau klik 'Portal Kurator & Developer'     -->
+    <!-- RUANG KURATOR & DEVELOPER CONSOLE BAR (TERSEMBUNYI DARI PUBLIK)       -->
     <!-- ===================================================================== -->
-    <div id="curatorConsoleBar" class="hidden bg-navy-950 text-white border-b-2 border-brand-orange sticky top-0 z-50 shadow-xl">
+    <div id="curatorBar" class="hidden bg-navy-950 text-white border-b-2 border-brand-orange sticky top-0 z-50 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-brand-orange text-white font-bold shadow">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </span>
+                <div class="w-10 h-10 rounded-xl bg-brand-orange text-white flex items-center justify-center font-bold shadow shrink-0">
+                    <i class="fa-solid fa-terminal"></i>
+                </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="font-display font-bold text-xs sm:text-sm tracking-wide text-white">RUANG KURATOR & DEVELOPER</span>
-                        <span id="firebaseSyncBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        <span class="font-display font-extrabold text-xs sm:text-sm tracking-wide">RUANG KURATOR & DEVELOPER</span>
+                        <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Cloud Sync Aktif
+                            Firebase Cloud Aktif
                         </span>
                     </div>
-                    <p class="text-[11px] text-snow-300">Kelompok 01 IIP UNAIR • Perubahan otomatis tersinkronisasi ke Firebase Firestore</p>
+                    <p class="text-[11px] text-snow-300">Menu Manajemen Terpadu: Buku, Cover, Katalog Layanan, CSV & Pengaturan PIN</p>
                 </div>
             </div>
 
+            <!-- Semua Menu Editor & Developer Langsung Tersedia di Satu Tempat -->
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openBookFormModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-semibold transition shadow-sm cursor-pointer">
-                    <i class="fa-solid fa-plus"></i> Tambah Buku
+                <button onclick="openBookModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold transition shadow cursor-pointer">
+                    <i class="fa-solid fa-book-medical"></i> + Tambah Buku
                 </button>
-                <button onclick="document.getElementById('csvFileInput').click()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-snow-100 border border-navy-600 text-xs font-medium transition cursor-pointer">
-                    <i class="fa-solid fa-file-import text-brand-orange"></i> Import CSV
+                <button onclick="openServiceModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition shadow cursor-pointer">
+                    <i class="fa-solid fa-layer-group"></i> + Tambah Layanan
                 </button>
-                <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="handleCsvImport(event)">
-                <button onclick="exportBooksToCsv()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-snow-100 border border-navy-600 text-xs font-medium transition cursor-pointer">
-                    <i class="fa-solid fa-file-export text-sky-400"></i> Export CSV
+                <button onclick="openModal('unifiedToolsModal')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-navy-700 text-xs font-semibold transition cursor-pointer">
+                    <i class="fa-solid fa-sliders text-brand-orange"></i> Menu Data, CSV & Ganti PIN
                 </button>
-                <button onclick="seedInitialBooksToFirebase()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer" title="Isi 12 data buku awal Catvari Cipta ke Firebase">
-                    <i class="fa-solid fa-database"></i> Isi 12 Data Awal
-                </button>
-                <button onclick="exitCuratorMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-xs font-semibold transition cursor-pointer">
+                <button onclick="logoutCuratorMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition cursor-pointer">
                     <i class="fa-solid fa-right-from-bracket"></i> Keluar
                 </button>
             </div>
@@ -114,36 +105,34 @@
     <div class="bg-navy-900 text-snow-100 text-xs border-b border-navy-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 font-medium text-white">
+                <span class="inline-flex items-center gap-1.5 font-semibold text-white">
                     <i class="fa-solid fa-certificate text-brand-orange"></i>
                     Anggota Resmi IKAPI No. 394/JTI/2024
                 </span>
-                <span class="hidden sm:inline text-navy-600">|</span>
-                <span class="hidden sm:inline text-snow-200">Layanan Penerbitan Buku Ilmiah, Referensi, Monograf & Pengurusan ISBN</span>
+                <span class="hidden md:inline text-navy-700">|</span>
+                <span class="hidden md:inline text-snow-200">Layanan Penerbitan Buku Ilmiah, Monograf, Konversi Karya Ilmiah & HaKI</span>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="https://wa.me/6285730992811?text=Halo%20Redaksi%20Penerbit%20Catvari%20Cipta,%20saya%20ingin%20berkonsultasi%20mengenai%20katalog%20dan%20penerbitan%20buku." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-snow-100 hover:text-brand-orange transition font-medium">
-                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
-                    <span>Konsultasi Redaksi</span>
-                </a>
-            </div>
+            <a href="https://wa.me/6282229525352?text=Halo%20Redaksi%20Penerbit%20Catvari%20Cipta,%20saya%20ingin%20berkonsultasi%20mengenai%20katalog%20buku%20dan%20layanan%20penerbitan." target="_blank" rel="noopener"
+               class="inline-flex items-center gap-1.5 text-white hover:text-brand-orange font-semibold transition">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                <span>WhatsApp Resmi: +62 822-2952-5352</span>
+            </a>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MAIN NAVIGATION HEADER (CLEAN PUBLIC INTERFACE)                       -->
+    <!-- MAIN NAVIGATION HEADER                                                -->
     <!-- ===================================================================== -->
-    <header class="glass-header border-b border-snow-300 sticky top-0 z-40 shadow-sm" id="mainHeader">
+    <header class="bg-white/95 backdrop-blur-md border-b border-snow-300 sticky top-0 z-40 shadow-xs" id="siteHeader">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-4">
-                <!-- Official Logo Container (White Background for Maximum Contrast) -->
-                <a href="#katalog" onclick="switchTab('katalog')" class="flex items-center gap-3 bg-white px-3 py-1.5 rounded-xl border border-snow-200 shadow-xs hover:border-brand-orange/50 transition shrink-0">
+                <!-- Brand Identity -->
+                <a href="#katalog" onclick="switchTab('katalog'); return false;" class="flex items-center gap-3 bg-white px-3 py-1.5 rounded-xl border border-snow-200 hover:border-brand-orange/60 transition shrink-0">
                     <img src="logo-catvari.png" alt="Logo Penerbit Catvari Cipta" class="h-11 sm:h-12 w-auto object-contain"
-                         onerror="this.style.display='none'; document.getElementById('logoFallbackSvg').style.display='flex';">
-                    <!-- Fallback Vector SVG matching exact Penerbit Catvari Cipta logo -->
-                    <div id="logoFallbackSvg" style="display:none;" class="items-center gap-2.5">
+                         onerror="this.style.display='none'; document.getElementById('svgLogoFallback').style.display='flex';">
+                    <div id="svgLogoFallback" style="display:none;" class="items-center gap-2.5">
                         <svg class="h-10 w-10 shrink-0" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M18 44C34 36 50 40 60 50C70 40 86 36 102 44V66C86 58 70 62 60 72C50 62 34 58 18 66V44Z" fill="#0A1E3F"/>
+                            <path d="M18 44C34 36 50 40 60 50C70 40 86 36 102 44V66C86 58 70 62 60 72C50 62 34 58 18 66V44Z" fill="#0B1E3B"/>
                             <path d="M24 36C38 30 51 34 60 43C69 34 82 30 96 36V45C82 39 69 43 60 52C51 43 38 39 24 45V36Z" fill="#BAE6FD"/>
                             <ellipse cx="60" cy="52" rx="48" ry="26" transform="rotate(-24 60 52)" stroke="#F97316" stroke-width="7.5" stroke-linecap="round"/>
                         </svg>
@@ -154,40 +143,40 @@
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Tabs -->
+                <!-- Desktop Tabs -->
                 <nav class="hidden md:flex items-center gap-1.5 bg-snow-100 p-1.5 rounded-xl border border-snow-200">
-                    <button onclick="switchTab('katalog')" id="nav-katalog" class="nav-tab active px-4 py-2 rounded-lg text-sm font-semibold transition bg-navy-900 text-white shadow-xs cursor-pointer">
+                    <button onclick="switchTab('katalog')" id="tabBtn-katalog" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-navy-900 text-white shadow-xs cursor-pointer">
                         <i class="fa-solid fa-book-open mr-1.5 text-brand-orange"></i>Katalog OPAC
                     </button>
-                    <button onclick="switchTab('layanan')" id="nav-layanan" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer">
-                        <i class="fa-solid fa-award mr-1.5 text-navy-600"></i>Layanan Penerbitan
+                    <button onclick="switchTab('layanan')" id="tabBtn-layanan" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer">
+                        <i class="fa-solid fa-award mr-1.5 text-navy-700"></i>Layanan Penerbitan
                     </button>
-                    <button onclick="switchTab('lokasi')" id="nav-lokasi" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer">
-                        <i class="fa-solid fa-map-location-dot mr-1.5 text-navy-600"></i>Lokasi & Peta Kantor
+                    <button onclick="switchTab('lokasi')" id="tabBtn-lokasi" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer">
+                        <i class="fa-solid fa-map-location-dot mr-1.5 text-navy-700"></i>Lokasi & Peta Kantor
                     </button>
-                    <button onclick="switchTab('tim')" id="nav-tim" class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer">
-                        <i class="fa-solid fa-users-gear mr-1.5 text-navy-600"></i>Tim Penyusun
+                    <button onclick="switchTab('tim')" id="tabBtn-tim" class="nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer">
+                        <i class="fa-solid fa-users-gear mr-1.5 text-navy-700"></i>Tim Penyusun
                     </button>
                 </nav>
 
-                <!-- Mobile Menu Button -->
-                <button onclick="toggleMobileNav()" class="md:hidden p-2.5 rounded-xl bg-snow-100 text-navy-900 border border-snow-300 hover:bg-snow-200 cursor-pointer" aria-label="Menu Navigasi">
+                <!-- Mobile Hamburger -->
+                <button onclick="toggleMobileDrawer()" class="md:hidden p-2.5 rounded-xl bg-snow-100 text-navy-900 border border-snow-300 hover:bg-snow-200 cursor-pointer" aria-label="Menu">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
             </div>
 
-            <!-- Mobile Dropdown Navigation -->
-            <div id="mobileNavMenu" class="hidden md:hidden pb-4 pt-2 border-t border-snow-200 space-y-1.5">
-                <button onclick="switchTab('katalog'); toggleMobileNav()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white">
+            <!-- Mobile Nav Drawer -->
+            <div id="mobileNavDrawer" class="hidden md:hidden pb-4 pt-2 border-t border-snow-200 space-y-1.5">
+                <button onclick="switchTab('katalog'); toggleMobileDrawer()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-navy-900 text-white">
                     <i class="fa-solid fa-book-open mr-2 text-brand-orange"></i>Katalog OPAC
                 </button>
-                <button onclick="switchTab('layanan'); toggleMobileNav()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-snow-100">
+                <button onclick="switchTab('layanan'); toggleMobileDrawer()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-snow-100">
                     <i class="fa-solid fa-award mr-2 text-brand-orange"></i>Layanan Penerbitan
                 </button>
-                <button onclick="switchTab('lokasi'); toggleMobileNav()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-snow-100">
+                <button onclick="switchTab('lokasi'); toggleMobileDrawer()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-snow-100">
                     <i class="fa-solid fa-map-location-dot mr-2 text-brand-orange"></i>Lokasi & Peta Kantor
                 </button>
-                <button onclick="switchTab('tim'); toggleMobileNav()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-snow-100">
+                <button onclick="switchTab('tim'); toggleMobileDrawer()" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-navy-900 hover:bg-snow-100">
                     <i class="fa-solid fa-users-gear mr-2 text-brand-orange"></i>Tim Penyusun
                 </button>
             </div>
@@ -195,223 +184,147 @@
     </header>
 
     <!-- ===================================================================== -->
-    <!-- MAIN CONTENT CONTAINER                                                -->
+    <!-- MAIN CONTENT                                                          -->
     <!-- ===================================================================== -->
     <main class="flex-grow">
 
         <!-- ================================================================= -->
-        <!-- SECTION 1: KATALOG OPAC INTERAKTIF                                -->
+        <!-- TAB 1: KATALOG OPAC INTERAKTIF                                    -->
         <!-- ================================================================= -->
-        <section id="section-katalog" class="tab-section">
-            <!-- Hero Banner OPAC -->
+        <section id="view-katalog" class="tab-view">
             <div class="bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white border-b border-navy-700">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
                     <div class="max-w-3xl">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-snow-100 text-xs font-medium mb-4">
                             <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
-                            Online Public Access Catalog (OPAC) • E-Katalog Terstruktur Subjek
+                            Online Public Access Catalog (OPAC) • Direktori Bibliografis Terstruktur
                         </div>
                         <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
-                            Direktori Bibliografis & Koleksi Terbitan <span class="text-brand-orange">Penerbit Catvari Cipta</span>
+                            Direktori E-Katalog Bibliografis & Koleksi <span class="text-brand-orange">Penerbit Catvari Cipta</span>
                         </h1>
                         <p class="text-snow-200 text-sm sm:text-base leading-relaxed mb-6">
-                            Telusuri katalog terbitan buku ajar, monograf, buku referensi, serta karya ilmiah ber-ISBN secara sistematis berdasarkan rumpun keilmuan, klasifikasi DDC, pengarang, dan tahun terbit.
+                            Telusuri katalog terbitan buku ajar, monograf, buku referensi, serta karya ilmiah ber-ISBN berdasarkan rumpun keilmuan, nomor panggil klasifikasi DDC, pengarang, dan tahun terbit.
                         </p>
                     </div>
 
-                    <!-- OPAC Search & Filter Bar -->
-                    <div class="bg-white rounded-2xl p-3 sm:p-4 shadow-xl border border-snow-200 text-navy-900">
+                    <!-- Search & Facet Filter Box -->
+                    <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-xl border border-snow-200 text-navy-900">
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                            <!-- Keyword Search -->
                             <div class="md:col-span-6 relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="searchInput" oninput="applyCatalogFilters()" placeholder="Cari judul buku, nama penulis, ISBN, nomor panggil DDC, atau kata kunci..."
-                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-snow-50 border border-snow-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
+                                <input type="text" id="searchQueryInput" oninput="filterCatalog()" placeholder="Cari judul buku, penulis, nomor ISBN, atau nomor panggil DDC..."
+                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-snow-100 border border-snow-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-orange focus:bg-white transition">
                             </div>
-                            <!-- Year Filter -->
                             <div class="md:col-span-3">
-                                <select id="yearFilter" onchange="applyCatalogFilters()" class="w-full px-3.5 py-3 rounded-xl bg-snow-50 border border-snow-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange cursor-pointer">
+                                <select id="yearSelectFilter" onchange="filterCatalog()" class="w-full px-3.5 py-3 rounded-xl bg-snow-100 border border-snow-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange cursor-pointer">
                                     <option value="all">Semua Tahun Terbit</option>
                                 </select>
                             </div>
-                            <!-- Sort Filter -->
                             <div class="md:col-span-3">
-                                <select id="sortFilter" onchange="applyCatalogFilters()" class="w-full px-3.5 py-3 rounded-xl bg-snow-50 border border-snow-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange cursor-pointer">
+                                <select id="sortSelectFilter" onchange="filterCatalog()" class="w-full px-3.5 py-3 rounded-xl bg-snow-100 border border-snow-300 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-orange cursor-pointer">
                                     <option value="newest">Urutkan: Terbaru</option>
+                                    <option value="oldest">Urutkan: Terlama</option>
                                     <option value="title-asc">Judul (A – Z)</option>
                                     <option value="ddc-asc">Nomor Panggil (DDC)</option>
                                 </select>
                             </div>
                         </div>
 
-                        <!-- Subject Facet Pills -->
-                        <div class="mt-3.5 pt-3 border-t border-snow-200 flex items-center gap-2 overflow-x-auto pb-1" id="subjectPillsContainer">
-                            <!-- Rendered dynamically via JS -->
-                        </div>
+                        <!-- Subject Chips -->
+                        <div id="subjectChipsBar" class="mt-3.5 pt-3 border-t border-snow-200 flex items-center gap-2 overflow-x-auto pb-1"></div>
                     </div>
                 </div>
             </div>
 
-            <!-- Catalog Stats & Grid -->
+            <!-- Results Grid -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
                     <div>
-                        <h2 class="font-display font-bold text-lg sm:text-xl text-navy-900">Hasil Penelusuran Katalog</h2>
-                        <p class="text-xs sm:text-sm text-slate-600" id="catalogResultCount">Memuat koleksi bibliografis...</p>
+                        <h2 class="font-display font-bold text-lg sm:text-xl text-navy-900">Koleksi Terbitan Ber-ISBN</h2>
+                        <p id="catalogSummaryText" class="text-xs sm:text-sm text-slate-600">Memuat data katalog...</p>
                     </div>
-                    <button onclick="resetFilters()" id="resetFilterBtn" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-snow-200 text-navy-900 border border-snow-300 text-xs font-semibold transition cursor-pointer">
-                        <i class="fa-solid fa-rotate-left text-brand-orange"></i> Reset Filter
+                    <button onclick="resetCatalogFilters()" id="clearFilterBtn" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-snow-200 text-navy-900 border border-snow-300 text-xs font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-rotate-left text-brand-orange"></i> Reset Pencarian
                     </button>
                 </div>
 
-                <!-- Books Grid -->
-                <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Book cards injected dynamically -->
-                </div>
+                <div id="booksGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-                <!-- Empty State -->
-                <div id="emptyCatalogState" class="hidden bg-white rounded-2xl border border-snow-300 p-12 text-center shadow-xs">
-                    <div class="w-16 h-16 rounded-2xl bg-snow-100 text-navy-700 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <div id="noBooksFoundState" class="hidden bg-white rounded-2xl border border-snow-300 p-12 text-center shadow-xs">
+                    <div class="w-16 h-16 rounded-2xl bg-snow-100 text-navy-800 flex items-center justify-center mx-auto mb-4 text-2xl">
                         <i class="fa-solid fa-book-bookmark"></i>
                     </div>
-                    <h3 class="font-display font-bold text-lg text-navy-900 mb-1">Rekaman Bibliografis Tidak Ditemukan</h3>
-                    <p class="text-sm text-slate-600 max-w-md mx-auto mb-5">Tidak ada koleksi yang sesuai dengan kata kunci atau filter subjek yang Anda pilih.</p>
-                    <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
-                        Tampilkan Semua Koleksi
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-1">Koleksi Tidak Ditemukan</h3>
+                    <p class="text-sm text-slate-600 max-w-md mx-auto mb-5">Coba ubah kata kunci pencarian atau pilih kategori subjek lainnya.</p>
+                    <button onclick="resetCatalogFilters()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition cursor-pointer">
+                        Tampilkan Semua Buku
                     </button>
                 </div>
             </div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- SECTION 2: LAYANAN PENERBITAN & PAKET ISBN                        -->
+        <!-- TAB 2: KATALOG LAYANAN PENERBITAN (DINAMIS DARI CLOUD)            -->
         <!-- ================================================================= -->
-        <section id="section-layanan" class="tab-section hidden">
+        <section id="view-layanan" class="tab-view hidden">
             <div class="bg-navy-900 text-white py-12 border-b border-navy-800">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
-                        Standar Mutu Anggota IKAPI
-                    </span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Layanan Penerbitan Buku & Pengurusan HaKI</h2>
-                    <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-                        Penerbit Catvari Cipta mendampingi akademisi, dosen, peneliti, guru, dan penulis umum dalam mentransformasikan naskah menjadi buku ber-ISBN resmi Perpustakaan Nasional RI yang memenuhi standar penilaian BKD/KUM.
-                    </p>
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
+                            Katalog Layanan & Paket Penerbitan
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-2">Layanan Penerbitan Buku, Konversi Karya Ilmiah & HaKI</h2>
+                        <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
+                            Pendampingan penerbitan naskah ilmiah ber-ISBN Perpusnas RI, konversi skripsi/tesis/disertasi menjadi buku referensi, penyusunan buku ajar, hingga pencatatan HaKI resmi DJKI.
+                        </p>
+                    </div>
+                    <div id="curatorAddServiceBtnWrapper" class="hidden shrink-0">
+                        <button onclick="openServiceModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-bold shadow-lg transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i> Tambah Paket Layanan
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-                <!-- Service Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="bg-white rounded-2xl p-6 border border-snow-300 shadow-xs hover:shadow-md transition flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-snow-100 text-navy-900 flex items-center justify-center text-xl mb-4 border border-snow-200">
-                                <i class="fa-solid fa-graduation-cap text-brand-orange"></i>
-                            </div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Paket Akademik</span>
-                            <h3 class="font-display font-bold text-xl text-navy-900 mt-1 mb-2">Buku Ajar, Referensi & Monograf</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Konversi disertasi, tesis, skripsi, maupun laporan penelitian hibah menjadi buku ilmiah ber-ISBN Perpusnas RI.
-                            </p>
-                            <ul class="space-y-2 text-xs sm:text-sm text-navy-800 border-t border-snow-200 pt-4">
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Pendaftaran ISBN & Barcode Resmi Perpusnas</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Penyuntingan Substansi & Proofreading</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Tata Letak (Layout) Standar Akademik</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Desain Sampul Eksklusif & Sertifikat Terbit</span></li>
-                            </ul>
-                        </div>
-                        <a href="https://wa.me/6285730992811?text=Halo%20Catvari%20Cipta,%20saya%20tertarik%20dengan%20Paket%20Penerbitan%20Buku%20Akademik." target="_blank" rel="noopener" class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
-                            <i class="fa-brands fa-whatsapp text-emerald-400"></i> Ajukan Naskah Akademik
-                        </a>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border-2 border-brand-orange shadow-md flex flex-col justify-between relative">
-                        <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-brand-orange text-white text-[11px] font-bold uppercase tracking-wider shadow">
-                            Paling Diminati
-                        </span>
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-brand-orangeLight text-brand-orange flex items-center justify-center text-xl mb-4 border border-orange-200">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Bundling Perlindungan Karya</span>
-                            <h3 class="font-display font-bold text-xl text-navy-900 mt-1 mb-2">Penerbitan ISBN + Pencatatan HaKI</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Solusi lengkap penerbitan buku sekaligus pendaftaran Hak Kekayaan Intelektual (Surat Pencatatan Ciptaan DJKI Kemenkumham).
-                            </p>
-                            <ul class="space-y-2 text-xs sm:text-sm text-navy-800 border-t border-snow-200 pt-4">
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Seluruh Fasilitas Penerbitan Buku Ber-ISBN</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Pemberkasan & Pengajuan Sertifikat HaKI DJKI</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Indeksasi Google Scholar & Katalog Digital</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Bukti Cetak Eksemplar & Versi E-Book PDF</span></li>
-                            </ul>
-                        </div>
-                        <a href="https://wa.me/6285730992811?text=Halo%20Catvari%20Cipta,%20saya%20ingin%20konsultasi%20Paket%20Bundling%20ISBN%20+%20HaKI." target="_blank" rel="noopener" class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-sm font-semibold transition shadow-sm">
-                            <i class="fa-brands fa-whatsapp"></i> Konsultasi Paket ISBN + HaKI
-                        </a>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border border-snow-300 shadow-xs hover:shadow-md transition flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 rounded-xl bg-snow-100 text-navy-900 flex items-center justify-center text-xl mb-4 border border-snow-200">
-                                <i class="fa-solid fa-people-group text-brand-orange"></i>
-                            </div>
-                            <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Kolaborasi & Institusi</span>
-                            <h3 class="font-display font-bold text-xl text-navy-900 mt-1 mb-2">Book Chapter, Antologi & Prosiding</h3>
-                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                                Kerja sama penerbitan buku kolaborasi dosen, bunga rampai program studi, antologi sastra sekolah/kampus, dan prosiding seminar.
-                            </p>
-                            <ul class="space-y-2 text-xs sm:text-sm text-navy-800 border-t border-snow-200 pt-4">
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Koordinasi Penyuntingan Multi-Penulis</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Sertifikat Kontributor untuk Setiap Penulis</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Cetak Print-on-Demand Tanpa Minimal Tinggi</span></li>
-                                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-orange mt-1"></i><span>Distribusi Katalog & Pemasaran Daring</span></li>
-                            </ul>
-                        </div>
-                        <a href="https://wa.me/6285730992811?text=Halo%20Catvari%20Cipta,%20saya%20ingin%20berkonsultasi%20mengenai%20penerbitan%20Book%20Chapter%20/%20Antologi." target="_blank" rel="noopener" class="mt-6 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition">
-                            <i class="fa-brands fa-whatsapp text-emerald-400"></i> Hubungi Tim Kerja Sama
-                        </a>
-                    </div>
-                </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div id="servicesGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
         <!-- ================================================================= -->
-        <!-- SECTION 3: DIREKTORI LOKASI & PETA INTERAKTIF GOOGLE MAPS         -->
+        <!-- TAB 3: LOKASI & PETA INTERAKTIF GOOGLE MAPS                       -->
         <!-- ================================================================= -->
-        <section id="section-lokasi" class="tab-section hidden">
+        <section id="view-lokasi" class="tab-view hidden">
             <div class="bg-navy-900 text-white py-12 border-b border-navy-800">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
                         Jaringan Operasional Jawa Timur
                     </span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Direktori Lokasi & Peta Kantor Operasional</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Lokasi Kantor Redaksi & Titik Layanan</h2>
                     <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-                        Pilih titik lokasi kantor pusat redaksi maupun hub layanan operasional Penerbit Catvari Cipta di wilayah Surabaya, Sidoarjo, dan Gresik untuk melihat peta interaktif dan petunjuk arah.
+                        Kunjungi kantor redaksi maupun titik layanan operasional Penerbit Catvari Cipta di Surabaya, Sidoarjo, dan Gresik, atau hubungi tim redaksi secara daring melalui WhatsApp.
                     </p>
                 </div>
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Branch Selector Cards -->
-                    <div class="lg:col-span-5 space-y-3" id="branchSelectorList">
-                        <!-- Rendered dynamically via JS -->
-                    </div>
+                    <div id="branchListContainer" class="lg:col-span-5 space-y-3"></div>
 
-                    <!-- Interactive Google Maps Viewer -->
                     <div class="lg:col-span-7 bg-white rounded-2xl border border-snow-300 shadow-md overflow-hidden">
                         <div class="p-4 sm:p-5 bg-snow-100 border-b border-snow-200 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <span id="activeBranchBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold mb-1">Kantor Pusat</span>
-                                <h3 id="activeBranchTitle" class="font-display font-bold text-base sm:text-lg text-navy-900">Kantor Pusat & Redaksi Surabaya</h3>
+                                <span id="branchBadgeText" class="inline-block px-2.5 py-0.5 rounded-md bg-navy-900 text-white text-[11px] font-bold mb-1">Kantor Pusat & Redaksi</span>
+                                <h3 id="branchTitleText" class="font-display font-bold text-base sm:text-lg text-navy-900">Kantor Pusat & Redaksi Surabaya</h3>
                             </div>
-                            <a id="activeBranchGmapsLink" href="https://maps.google.com/?q=Kapasari,+Genteng,+Surabaya" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold transition shadow-xs">
-                                <i class="fa-solid fa-diamond-turn-right"></i> Buka di Google Maps
+                            <a id="branchExternalMapBtn" href="https://maps.google.com/?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur" target="_blank" rel="noopener"
+                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-bold transition shadow-xs">
+                                <i class="fa-solid fa-diamond-turn-right"></i> Buka Google Maps
                             </a>
                         </div>
 
-                        <!-- Responsive Embedded Google Maps Iframe -->
-                        <div class="relative w-full h-72 sm:h-96 bg-snow-200">
-                            <iframe id="branchMapIframe"
+                        <div class="w-full h-72 sm:h-96 bg-snow-200">
+                            <iframe id="branchGoogleMapFrame"
                                     src="https://maps.google.com/maps?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur&t=&z=15&ie=UTF8&iwloc=&output=embed"
                                     class="w-full h-full border-0"
                                     loading="lazy"
@@ -420,28 +333,27 @@
                             </iframe>
                         </div>
 
-                        <!-- Active Branch Details Footer -->
                         <div class="p-5 bg-white space-y-3 text-sm">
                             <div class="flex items-start gap-3">
                                 <i class="fa-solid fa-location-dot text-brand-orange mt-1"></i>
                                 <div>
                                     <span class="font-semibold text-navy-900 block">Alamat Lengkap:</span>
-                                    <span id="activeBranchAddress" class="text-slate-600">Jl. Kapasari, Kec. Genteng, Kota Surabaya, Jawa Timur 60273</span>
+                                    <span id="branchAddressText" class="text-slate-600">Jl. Kapasari, Kec. Genteng, Kota Surabaya, Jawa Timur 60273</span>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-snow-200">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-snow-200">
                                 <div class="flex items-center gap-2.5">
                                     <i class="fa-regular fa-clock text-navy-700"></i>
                                     <div>
-                                        <span class="text-xs text-slate-500 block">Jam Operasional</span>
-                                        <span id="activeBranchHours" class="text-xs font-semibold text-navy-900">Senin – Sabtu, 08.00 – 17.00 WIB</span>
+                                        <span class="text-xs text-slate-500 block">Jam Layanan</span>
+                                        <span id="branchHoursText" class="text-xs font-semibold text-navy-900">Senin – Sabtu, 08.00 – 17.00 WIB</span>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-2.5">
                                     <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
                                     <div>
-                                        <span class="text-xs text-slate-500 block">Kontak Layanan</span>
-                                        <span id="activeBranchPhone" class="text-xs font-semibold text-navy-900">+62 857-3099-2811</span>
+                                        <span class="text-xs text-slate-500 block">WhatsApp Redaksi Resmi</span>
+                                        <a href="https://wa.me/6282229525352" target="_blank" rel="noopener" class="text-xs font-bold text-navy-900 hover:text-brand-orange">+62 822-2952-5352</a>
                                     </div>
                                 </div>
                             </div>
@@ -452,137 +364,87 @@
         </section>
 
         <!-- ================================================================= -->
-        <!-- SECTION 4: TIM PENYUSUN & DEVELOPER (KELOMPOK 01 IIP UNAIR)       -->
+        <!-- TAB 4: TIM PENYUSUN (KELOMPOK 01 IIP UNAIR)                       -->
         <!-- ================================================================= -->
-        <section id="section-tim" class="tab-section hidden">
+        <section id="view-tim" class="tab-view hidden">
             <div class="bg-navy-900 text-white py-12 border-b border-navy-800">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <span class="inline-block px-3 py-1 rounded-full bg-brand-orange/20 border border-brand-orange/40 text-brand-orange text-xs font-bold uppercase tracking-wider mb-3">
                         Proyek Luaran Mata Kuliah Kajian Publikasi & HaKI
                     </span>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Tim Penyusun & Pengembang Portal Direktori</h2>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold mb-3">Tim Penyusun Direktori — Kelompok 01</h2>
                     <p class="text-snow-200 text-sm sm:text-base max-w-3xl leading-relaxed">
-                        Portal Direktori E-Katalog Bibliografis Penerbit Catvari Cipta ini dirancang dan dikurasi oleh <strong>Kelompok 01</strong> Program Studi Ilmu Informasi dan Perpustakaan, Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Airlangga.
+                        Portal Direktori E-Katalog Bibliografis & Layanan Penerbit Catvari Cipta ini dirancang dan dikurasi oleh <strong>Kelompok 01</strong> Program Studi Ilmu Informasi dan Perpustakaan, FISIP Universitas Airlangga.
                     </p>
                 </div>
             </div>
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-                <!-- Highlight Banner: Tim Developer & Perancang Sistem -->
-                <div class="bg-white rounded-2xl border-2 border-navy-900 p-6 sm:p-8 shadow-md">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-snow-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="bg-white rounded-2xl border border-snow-300 p-6 sm:p-8 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-snow-200">
                         <div>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-brand-orange text-white text-xs font-bold uppercase tracking-wider mb-2">
-                                <i class="fa-solid fa-code"></i> Tim Developer & Perancang Sistem
-                            </span>
-                            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Arsitek Antarmuka OPAC, Database & Integrasi Cloud</h3>
+                            <h3 class="font-display text-lg sm:text-xl font-extrabold text-navy-900">Susunan Anggota Kelompok 01 & Pembagian Tugas</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ilmu Informasi dan Perpustakaan — Fakultas Ilmu Sosial dan Ilmu Politik, Universitas Airlangga</p>
                         </div>
-                        <div class="text-xs sm:text-sm text-slate-600 md:text-right">
-                            <span class="font-semibold text-navy-900 block">Ilmu Informasi dan Perpustakaan</span>
-                            <span>FISIP — Universitas Airlangga</span>
-                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-snow-100 text-navy-900 text-xs font-bold border border-snow-300 self-start">
+                            <i class="fa-solid fa-users text-brand-orange"></i> 5 Anggota Tim
+                        </span>
                     </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6">
-                        <div class="bg-snow-100 rounded-xl p-5 border border-snow-300 flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center font-display font-bold text-base shrink-0">
-                                AD
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange block">Lead Developer</span>
-                                <h4 class="font-display font-bold text-base text-navy-900">Aisya Diha Octaviani</h4>
-                                <p class="text-xs font-mono text-slate-600 mt-0.5">NIM: 177231116</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-snow-100 rounded-xl p-5 border border-snow-300 flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center font-display font-bold text-base shrink-0">
-                                AT
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange block">System Developer</span>
-                                <h4 class="font-display font-bold text-base text-navy-900">Aurallia Titania Agnes</h4>
-                                <p class="text-xs font-mono text-slate-600 mt-0.5">NIM: 177231095</p>
-                            </div>
-                        </div>
-
-                        <div class="bg-snow-100 rounded-xl p-5 border border-snow-300 flex items-start gap-3.5">
-                            <div class="w-11 h-11 rounded-xl bg-navy-900 text-brand-orange flex items-center justify-center font-display font-bold text-base shrink-0">
-                                AA
-                            </div>
-                            <div>
-                                <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange block">System Developer</span>
-                                <h4 class="font-display font-bold text-base text-navy-900">Annas Alvianto Eka</h4>
-                                <p class="text-xs font-mono text-slate-600 mt-0.5">NIM: 072111633092</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Seluruh Anggota Kelompok 01 -->
-                <div class="bg-white rounded-2xl border border-snow-300 p-6 sm:p-8 shadow-xs">
-                    <h3 class="font-display text-lg sm:text-xl font-bold text-navy-900 mb-1">Susunan Lengkap Anggota Kelompok 01</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 mb-6">Seluruh anggota berperan aktif dalam observasi penerbit, pengumpulan data terbitan, klasifikasi subjek, dan kurasi metadata bibliografis.</p>
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
-                                    <th class="py-3.5 px-4 rounded-tl-xl">No</th>
-                                    <th class="py-3.5 px-4">Nama Lengkap Anggota</th>
+                                    <th class="py-3.5 px-4 rounded-tl-xl w-14">No</th>
+                                    <th class="py-3.5 px-4">Nama Lengkap</th>
                                     <th class="py-3.5 px-4">NIM</th>
-                                    <th class="py-3.5 px-4 rounded-tr-xl">Peran dalam Proyek Direktori</th>
+                                    <th class="py-3.5 px-4 rounded-tr-xl">Bagian & Peran yang Dikerjakan</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-snow-200 text-sm">
-                                <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-3.5 px-4 font-semibold text-navy-900">1</td>
-                                    <td class="py-3.5 px-4 font-bold text-navy-900">Annas Alvianto Eka</td>
-                                    <td class="py-3.5 px-4 font-mono text-slate-700">072111633092</td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-orangeLight text-brand-orange border border-orange-200">
-                                            Developer & Kurator Data
+                                <tr class="bg-brand-orangeLight/50 hover:bg-brand-orangeLight/80 transition">
+                                    <td class="py-4 px-4 font-bold text-navy-900">1</td>
+                                    <td class="py-4 px-4">
+                                        <span class="font-bold text-navy-900 block sm:inline">Aisya Diha Octaviani</span>
+                                        <span class="inline-flex items-center gap-1 mt-1 sm:mt-0 sm:ml-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-orange text-white shadow-2xs">
+                                            <i class="fa-solid fa-code text-[9px]"></i> Lead Developer
                                         </span>
+                                    </td>
+                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231116</td>
+                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
+                                        Perancangan sistem web, pengembangan portal direktori, integrasi basis data Cloud Firestore, serta kurasi dan input koleksi buku beserta gambar sampul.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-3.5 px-4 font-semibold text-navy-900">2</td>
-                                    <td class="py-3.5 px-4 font-bold text-navy-900">Belinda Nurul Maulidiyah</td>
-                                    <td class="py-3.5 px-4 font-mono text-slate-700">177231032</td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-snow-100 text-navy-800 border border-snow-300">
-                                            Kurator Data & Analisis Bibliografis
-                                        </span>
+                                    <td class="py-4 px-4 font-bold text-navy-900">2</td>
+                                    <td class="py-4 px-4 font-bold text-navy-900">Aurallia Titania Agnes</td>
+                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231095</td>
+                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
+                                        Desain katalog, kurator data bibliografis, serta input koleksi buku beserta gambar sampul terbitan.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-3.5 px-4 font-semibold text-navy-900">3</td>
-                                    <td class="py-3.5 px-4 font-bold text-navy-900">Aulia Anastasya</td>
-                                    <td class="py-3.5 px-4 font-mono text-slate-700">177231077</td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-snow-100 text-navy-800 border border-snow-300">
-                                            Kurator Data & Klasifikasi Subjek
-                                        </span>
+                                    <td class="py-4 px-4 font-bold text-navy-900">3</td>
+                                    <td class="py-4 px-4 font-bold text-navy-900">Belinda Nurul Maulidiyah</td>
+                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231032</td>
+                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
+                                        Desain katalog, kurator data bibliografis, serta input koleksi buku beserta gambar sampul terbitan.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-3.5 px-4 font-semibold text-navy-900">4</td>
-                                    <td class="py-3.5 px-4 font-bold text-navy-900">Aurallia Titania Agnes</td>
-                                    <td class="py-3.5 px-4 font-mono text-slate-700">177231095</td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-orangeLight text-brand-orange border border-orange-200">
-                                            Developer & Perancang Sistem
-                                        </span>
+                                    <td class="py-4 px-4 font-bold text-navy-900">4</td>
+                                    <td class="py-4 px-4 font-bold text-navy-900">Annas Alvianto Eka</td>
+                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">072111633092</td>
+                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
+                                        Kurator data bibliografis, validasi metadata ISBN & klasifikasi DDC, serta input koleksi dan katalog layanan.
                                     </td>
                                 </tr>
                                 <tr class="hover:bg-snow-50 transition">
-                                    <td class="py-3.5 px-4 font-semibold text-navy-900">5</td>
-                                    <td class="py-3.5 px-4 font-bold text-navy-900">Aisya Diha Octaviani</td>
-                                    <td class="py-3.5 px-4 font-mono text-slate-700">177231116</td>
-                                    <td class="py-3.5 px-4">
-                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-brand-orangeLight text-brand-orange border border-orange-200">
-                                            Lead Developer & Arsitek Direktori
-                                        </span>
+                                    <td class="py-4 px-4 font-bold text-navy-900">5</td>
+                                    <td class="py-4 px-4 font-bold text-navy-900">Aulia Anastasya</td>
+                                    <td class="py-4 px-4 font-mono font-semibold text-navy-800">177231077</td>
+                                    <td class="py-4 px-4 text-slate-700 leading-relaxed">
+                                        Kurator data bibliografis, validasi metadata terbitan, serta observasi lapangan profil penerbit.
                                     </td>
                                 </tr>
                             </tbody>
@@ -595,7 +457,7 @@
     </main>
 
     <!-- ===================================================================== -->
-    <!-- CORPORATE-ACADEMIC FOOTER                                             -->
+    <!-- FOOTER                                                                -->
     <!-- ===================================================================== -->
     <footer class="bg-navy-950 text-snow-200 border-t border-navy-800 mt-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -603,36 +465,38 @@
                 <div>
                     <h4 class="font-display font-bold text-white text-base mb-2">Penerbit Catvari Cipta</h4>
                     <p class="text-xs text-snow-300 leading-relaxed mb-3">
-                        Anggota IKAPI No. 394/JTI/2024. Mitra penerbitan buku ajar, referensi ilmiah, monograf, dan pengurusan HaKI bagi akademisi serta penulis Indonesia.
+                        Anggota IKAPI No. 394/JTI/2024. Mitra penerbitan buku ajar, referensi ilmiah, monograf, konversi skripsi/tesis/disertasi, dan pengurusan HaKI.
                     </p>
-                    <p class="text-xs text-snow-300">
-                        <i class="fa-solid fa-location-dot text-brand-orange mr-1.5"></i>Surabaya • Sidoarjo • Gresik, Jawa Timur
-                    </p>
+                    <a href="https://wa.me/6282229525352" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-brand-orange transition">
+                        <i class="fa-brands fa-whatsapp text-sm"></i> +62 822-2952-5352
+                    </a>
                 </div>
 
                 <div>
-                    <h4 class="font-display font-bold text-white text-base mb-2">Tautan Cepat Portal</h4>
+                    <h4 class="font-display font-bold text-white text-base mb-2">Navigasi Direktori</h4>
                     <ul class="space-y-1.5 text-xs">
                         <li><button onclick="switchTab('katalog'); window.scrollTo(0,0)" class="hover:text-brand-orange transition cursor-pointer">Katalog Bibliografis (OPAC)</button></li>
-                        <li><button onclick="switchTab('layanan'); window.scrollTo(0,0)" class="hover:text-brand-orange transition cursor-pointer">Layanan Penerbitan & Paket ISBN</button></li>
+                        <li><button onclick="switchTab('layanan'); window.scrollTo(0,0)" class="hover:text-brand-orange transition cursor-pointer">Layanan Penerbitan & Konversi Karya Ilmiah</button></li>
                         <li><button onclick="switchTab('lokasi'); window.scrollTo(0,0)" class="hover:text-brand-orange transition cursor-pointer">Lokasi & Peta Kantor Operasional</button></li>
-                        <li><button onclick="switchTab('tim'); window.scrollTo(0,0)" class="hover:text-brand-orange transition cursor-pointer">Profil Tim Penyusun (Kelompok 01)</button></li>
+                        <li><button onclick="switchTab('tim'); window.scrollTo(0,0)" class="hover:text-brand-orange transition cursor-pointer">Susunan Tim Penyusun (Kelompok 01)</button></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="font-display font-bold text-white text-base mb-2">Tim Pengembang & Kurator</h4>
-                    <p class="text-xs text-snow-300 leading-relaxed">
-                        <strong class="text-white">Developer:</strong> Aisya Diha Octaviani (177231116), Aurallia Titania Agnes (177231095), Annas Alvianto Eka (072111633092).<br>
-                        <strong class="text-white">Kurasi Data:</strong> Seluruh Anggota Kelompok 01 IIP FISIP Universitas Airlangga.
-                    </p>
+                    <h4 class="font-display font-bold text-white text-base mb-2">Kelompok 01 — IIP FISIP UNAIR</h4>
+                    <ol class="text-xs text-snow-300 space-y-1 list-decimal list-inside">
+                        <li><strong class="text-white">Aisya Diha Octaviani</strong> (177231116) — <span class="text-brand-orange font-semibold">Lead Developer</span></li>
+                        <li><strong class="text-white">Aurallia Titania Agnes</strong> (177231095)</li>
+                        <li><strong class="text-white">Belinda Nurul Maulidiyah</strong> (177231032)</li>
+                        <li><strong class="text-white">Annas Alvianto Eka</strong> (072111633092)</li>
+                        <li><strong class="text-white">Aulia Anastasya</strong> (177231077)</li>
+                    </ol>
                 </div>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-snow-300">
                 <p>&copy; 2026 Direktori E-Katalog Bibliografis Penerbit Catvari Cipta — Kelompok 01 IIP UNAIR.</p>
-                <!-- Subtle Entry Point for Curator & Developer Console -->
-                <button onclick="openPinModal()" class="inline-flex items-center gap-1.5 text-snow-300/70 hover:text-brand-orange transition cursor-pointer">
+                <button onclick="openPinLoginModal()" class="inline-flex items-center gap-1.5 text-snow-300/75 hover:text-brand-orange transition cursor-pointer">
                     <i class="fa-solid fa-lock text-[10px]"></i>
                     <span>Portal Kurator & Developer</span>
                 </button>
@@ -641,99 +505,259 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 1: DETAIL BIBLIOGRAFIS & SITASI OTOMATIS (APA 7th & BibTeX)     -->
+    <!-- MODAL 1: MENU TERPADU DATA, CSV & GANTI PIN DEVELOPER                 -->
     <!-- ===================================================================== -->
-    <div id="bookDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-xs p-4 overflow-y-auto">
+    <div id="unifiedToolsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-xs p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
-                <span class="font-display font-bold text-sm sm:text-base flex items-center gap-2">
-                    <i class="fa-solid fa-book-open text-brand-orange"></i> Rekaman Bibliografis Lengkap
-                </span>
-                <button onclick="closeModal('bookDetailModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-sliders text-brand-orange"></i>
+                    <h3 class="font-display font-bold text-base">Pusat Kontrol Kurator & Pengaturan Developer</h3>
+                </div>
+                <button onclick="closeModal('unifiedToolsModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <div id="bookDetailBody" class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
-                <!-- Populated dynamically -->
+
+            <div class="p-6 space-y-6 max-h-[82vh] overflow-y-auto text-sm">
+                <!-- 1. Quick Actions: Tambah Data & Sinkronisasi Awal -->
+                <div class="bg-snow-100 p-4 rounded-2xl border border-snow-300 space-y-3">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">1. Input Koleksi & Inisialisasi Database Cloud</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="closeModal('unifiedToolsModal'); openBookModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-xs shadow transition cursor-pointer">
+                            <i class="fa-solid fa-book-medical"></i> + Tambah Buku & Foto Cover
+                        </button>
+                        <button onclick="closeModal('unifiedToolsModal'); openServiceModal()" class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow transition cursor-pointer">
+                            <i class="fa-solid fa-layer-group"></i> + Tambah Katalog Layanan
+                        </button>
+                        <button onclick="seedInitialAllData()" class="sm:col-span-2 flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition cursor-pointer">
+                            <i class="fa-solid fa-database"></i> Isi Data Awal Sekaligus (12 Buku + 6 Paket Layanan Catvari Cipta)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Bulk CSV Import & Export -->
+                <div class="bg-snow-100 p-4 rounded-2xl border border-snow-300 space-y-3">
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">2. Manajemen Massal Katalog Buku (CSV)</h4>
+                    <p class="text-xs text-slate-600">Unggah banyak rekaman buku sekaligus menggunakan file CSV atau unduh cadangan katalog saat ini.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <button onclick="document.getElementById('bulkCsvInput').click()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-semibold text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-file-import text-brand-orange"></i> Import Data Buku (.CSV)
+                        </button>
+                        <input type="file" id="bulkCsvInput" accept=".csv" class="hidden" onchange="handleBulkCsvImport(event)">
+                        <button onclick="exportCatalogCsv()" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-snow-200 text-navy-900 border border-snow-300 font-semibold text-xs transition cursor-pointer">
+                            <i class="fa-solid fa-file-export text-sky-600"></i> Export Katalog (.CSV)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Pengaturan Keamanan & Ganti PIN Developer -->
+                <div class="bg-brand-orangeLight/70 p-4 rounded-2xl border border-orange-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900">
+                            <i class="fa-solid fa-shield-halved text-brand-orange mr-1"></i> 3. Keamanan & Ganti PIN Akses Developer
+                        </h4>
+                        <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-white text-navy-900 border border-orange-200">
+                            PIN Aktif: <span id="currentPinDisplay">2026</span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-700">Ubah PIN masuk Ruang Kurator & Developer. Perubahan langsung tersimpan di Cloud dan berlaku untuk seluruh perangkat tim.</p>
+                    <form onsubmit="handleChangeCuratorPin(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input type="text" id="newCuratorPinInput" minlength="4" maxlength="10" required placeholder="Masukkan PIN baru (4-10 karakter)..."
+                               class="flex-1 px-3.5 py-2.5 rounded-xl border border-orange-300 bg-white text-sm font-bold tracking-wider focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-brand-orange text-white text-xs font-bold transition shadow cursor-pointer shrink-0">
+                            Simpan PIN Baru
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 2: FORM TAMBAH / EDIT BUKU (KHUSUS MODE KURATOR)                -->
+    <!-- MODAL 2: DETAIL BIBLIOGRAFIS & SITASI OTOMATIS                        -->
     <!-- ===================================================================== -->
-    <div id="bookFormModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-xs p-4 overflow-y-auto">
-        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
-                <h3 id="bookFormModalTitle" class="font-display font-bold text-base">Tambah Rekaman Buku Baru</h3>
-                <button onclick="closeModal('bookFormModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
+                <span class="font-display font-bold text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-brand-orange"></i> Rekaman Bibliografis Lengkap
+                </span>
+                <button onclick="closeModal('detailModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
-            <form id="bookForm" onsubmit="handleSaveBook(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto text-sm">
-                <input type="hidden" id="editBookId">
+            <div id="detailModalBody" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: FORM TAMBAH / EDIT BUKU & GAMBAR SAMPUL                      -->
+    <!-- ===================================================================== -->
+    <div id="bookEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="bookEditorHeading" class="font-display font-bold text-base">Tambah Koleksi Buku & Gambar Sampul</h3>
+                <button onclick="closeModal('bookEditorModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="bookEditorForm" onsubmit="saveBookToCloud(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
+                <input type="hidden" id="bookIdField">
+
+                <div class="bg-snow-100 p-4 rounded-xl border border-snow-300 space-y-3">
+                    <label class="block font-bold text-navy-900 text-xs uppercase tracking-wider">
+                        <i class="fa-regular fa-image text-brand-orange mr-1"></i> Gambar Sampul Buku (Upload Galeri atau Link URL)
+                    </label>
+                    <div class="flex items-start gap-4">
+                        <div id="bookCoverPreview" class="w-20 h-28 rounded-lg bg-navy-900 text-white flex flex-col items-center justify-center text-center p-2 shrink-0 overflow-hidden border border-snow-300">
+                            <i class="fa-solid fa-book text-brand-orange text-lg mb-1"></i>
+                            <span class="text-[9px] text-snow-200">Pratinjau Cover</span>
+                        </div>
+                        <div class="flex-1 space-y-2.5">
+                            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-upload text-brand-orange"></i> Pilih Foto Sampul dari HP / Laptop
+                                <input type="file" accept="image/*" class="hidden" onchange="processImageUpload(event, 'bookCoverInput', 'bookCoverPreview')">
+                            </label>
+                            <input type="text" id="bookCoverInput" oninput="refreshImagePreview('bookCoverInput', 'bookCoverPreview')" placeholder="Atau tempel URL gambar sampul..."
+                                   class="w-full px-3 py-2 rounded-lg border border-snow-300 bg-white text-xs focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
                 <div>
                     <label class="block font-semibold text-navy-900 mb-1">Judul Lengkap Buku *</label>
-                    <input type="text" id="fieldTitle" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    <input type="text" id="bookTitleInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-semibold text-navy-900 mb-1">Penulis / Editor *</label>
-                        <input type="text" id="fieldAuthor" required placeholder="Contoh: Dr. Ahmad Fauzi, M.Pd." class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <input type="text" id="bookAuthorInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                     </div>
                     <div>
                         <label class="block font-semibold text-navy-900 mb-1">Nomor ISBN *</label>
-                        <input type="text" id="fieldIsbn" required placeholder="978-623-XXXX-XX-X" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <input type="text" id="bookIsbnInput" required placeholder="978-623-XXXX-XX-X" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block font-semibold text-navy-900 mb-1">Rumpun Subjek *</label>
-                        <select id="fieldSubject" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <select id="bookSubjectInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                             <option value="Pendidikan & Keguruan">Pendidikan & Keguruan</option>
                             <option value="Hukum & Kebijakan Publik">Hukum & Kebijakan Publik</option>
                             <option value="Manajemen & Ekonomi">Manajemen & Ekonomi</option>
                             <option value="Teknik & Sains Terapan">Teknik & Sains Terapan</option>
                             <option value="Kesehatan & Keperawatan">Kesehatan & Keperawatan</option>
                             <option value="Sosial & Humaniora">Sosial & Humaniora</option>
+                            <option value="Agama & Keislaman">Agama & Keislaman</option>
                             <option value="Sastra & Fiksi">Sastra & Fiksi</option>
                         </select>
                     </div>
                     <div>
                         <label class="block font-semibold text-navy-900 mb-1">Nomor Panggil DDC *</label>
-                        <input type="text" id="fieldDdc" required placeholder="Contoh: 371.3 FAU m" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <input type="text" id="bookDdcInput" required placeholder="371.2 YUA p" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                     </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                         <label class="block font-semibold text-navy-900 mb-1">Tahun Terbit *</label>
-                        <input type="number" id="fieldYear" required min="2000" max="2030" value="2025" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <input type="number" id="bookYearInput" required min="2000" max="2030" value="2025" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                     </div>
                     <div>
                         <label class="block font-semibold text-navy-900 mb-1">Jumlah Halaman</label>
-                        <input type="text" id="fieldPages" placeholder="xii + 148 hlm" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <input type="text" id="bookPagesInput" placeholder="163 hlm" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                     </div>
                     <div>
-                        <label class="block font-semibold text-navy-900 mb-1">Jenis Terbitan</label>
-                        <input type="text" id="fieldFormat" value="Buku Referensi (Cetak & E-Book)" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        <label class="block font-semibold text-navy-900 mb-1">Harga Buku</label>
+                        <input type="text" id="bookPriceInput" placeholder="Rp 75.000" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                     </div>
                 </div>
                 <div>
                     <label class="block font-semibold text-navy-900 mb-1">Sinopsis / Abstrak Bibliografis *</label>
-                    <textarea id="fieldSynopsis" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none"></textarea>
+                    <textarea id="bookSynopsisInput" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none"></textarea>
                 </div>
                 <div class="pt-3 border-t border-snow-200 flex justify-end gap-2.5">
-                    <button type="button" onclick="closeModal('bookFormModal')" class="px-4 py-2.5 rounded-xl bg-snow-100 hover:bg-snow-200 text-navy-900 font-semibold cursor-pointer">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold shadow cursor-pointer">Simpan ke Database</button>
+                    <button type="button" onclick="closeModal('bookEditorModal')" class="px-4 py-2.5 rounded-xl bg-snow-100 hover:bg-snow-200 text-navy-900 font-semibold cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold shadow cursor-pointer">Simpan ke Cloud</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL 3: PIN AUTHENTICATION (PORTAL KURATOR & DEVELOPER)              -->
+    <!-- MODAL 4: FORM TAMBAH / EDIT KATALOG LAYANAN PENERBITAN                -->
     <!-- ===================================================================== -->
-    <div id="pinAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-xs p-4">
+    <div id="serviceEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-xs p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-snow-300 overflow-hidden my-8">
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
+                <h3 id="serviceEditorHeading" class="font-display font-bold text-base">Tambah Katalog Layanan Penerbitan</h3>
+                <button onclick="closeModal('serviceEditorModal')" class="text-snow-200 hover:text-white p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="serviceEditorForm" onsubmit="saveServiceToCloud(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto text-sm">
+                <input type="hidden" id="serviceIdField">
+
+                <div class="bg-snow-100 p-4 rounded-xl border border-snow-300 space-y-3">
+                    <label class="block font-bold text-navy-900 text-xs uppercase tracking-wider">
+                        <i class="fa-regular fa-image text-brand-orange mr-1"></i> Poster / Gambar Paket Layanan (Opsional)
+                    </label>
+                    <div class="flex items-start gap-4">
+                        <div id="servicePosterPreview" class="w-20 h-24 rounded-lg bg-navy-900 text-white flex flex-col items-center justify-center text-center p-2 shrink-0 overflow-hidden border border-snow-300">
+                            <i class="fa-solid fa-award text-brand-orange text-lg mb-1"></i>
+                            <span class="text-[9px] text-snow-200">Poster Paket</span>
+                        </div>
+                        <div class="flex-1 space-y-2.5">
+                            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold cursor-pointer transition">
+                                <i class="fa-solid fa-upload text-brand-orange"></i> Upload Poster Layanan dari Galeri
+                                <input type="file" accept="image/*" class="hidden" onchange="processImageUpload(event, 'servicePosterInput', 'servicePosterPreview')">
+                            </label>
+                            <input type="text" id="servicePosterInput" oninput="refreshImagePreview('servicePosterInput', 'servicePosterPreview')" placeholder="Atau tempel URL poster layanan..."
+                                   class="w-full px-3 py-2 rounded-lg border border-snow-300 bg-white text-xs focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Nama Paket / Layanan *</label>
+                        <input type="text" id="serviceTitleInput" required placeholder="Contoh: Layanan Konversi Disertasi" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Label / Kategori *</label>
+                        <input type="text" id="serviceBadgeInput" required placeholder="Paket B • Konversi Karya Ilmiah" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Tarif / Biaya Layanan</label>
+                        <input type="text" id="servicePriceInput" placeholder="Rp 1.000.000,-" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-navy-900 mb-1">Teks Tombol WhatsApp</label>
+                        <input type="text" id="serviceCtaInput" value="Konsultasi & Pesan Paket Ini" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1">Deskripsi Layanan *</label>
+                    <textarea id="serviceDescInput" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-navy-900 mb-1">Fasilitas & Ketentuan (Satu poin per baris) *</label>
+                    <textarea id="serviceFeaturesInput" rows="4" required placeholder="Desain Cover Eksklusif&#10;Konversi Struktur Naskah&#10;Editing & Layouting Standar ISBN&#10;Free All-Use Konten" class="w-full px-3.5 py-2.5 rounded-xl border border-snow-300 bg-snow-50 focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none"></textarea>
+                </div>
+                <div class="pt-3 border-t border-snow-200 flex justify-end gap-2.5">
+                    <button type="button" onclick="closeModal('serviceEditorModal')" class="px-4 py-2.5 rounded-xl bg-snow-100 hover:bg-snow-200 text-navy-900 font-semibold cursor-pointer">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold shadow cursor-pointer">Simpan Layanan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: PIN LOGIN MODAL (PORTAL KURATOR & DEVELOPER)                 -->
+    <!-- ===================================================================== -->
+    <div id="pinLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/80 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-snow-300 p-6">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
@@ -741,22 +765,22 @@
                         <i class="fa-solid fa-key"></i>
                     </span>
                     <div>
-                        <h3 class="font-display font-bold text-base text-navy-900">Verifikasi Kurator</h3>
-                        <p class="text-xs text-slate-500">Khusus Tim Kelompok 01</p>
+                        <h3 class="font-display font-bold text-base text-navy-900">Portal Kurator & Developer</h3>
+                        <p class="text-xs text-slate-500">Kelompok 01 IIP UNAIR</p>
                     </div>
                 </div>
-                <button onclick="closeModal('pinAuthModal')" class="text-slate-400 hover:text-navy-900 cursor-pointer">
+                <button onclick="closeModal('pinLoginModal')" class="text-slate-400 hover:text-navy-900 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form onsubmit="verifyCuratorPin(event)" class="space-y-4">
+            <form onsubmit="submitPinLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">Masukkan PIN Akses Kurator & Developer</label>
-                    <input type="password" id="curatorPinInput" placeholder="••••" maxlength="10" required
-                           class="w-full px-4 py-3 rounded-xl border border-snow-300 bg-snow-50 text-center text-lg font-bold tracking-widest focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
+                    <label class="block text-xs font-semibold text-navy-800 mb-1.5">Masukkan PIN Akses</label>
+                    <input type="password" id="pinLoginInput" placeholder="••••" maxlength="12" required
+                           class="w-full px-4 py-3 rounded-xl border border-snow-300 bg-snow-100 text-center text-lg font-bold tracking-widest focus:bg-white focus:ring-2 focus:ring-brand-orange focus:outline-none">
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition shadow cursor-pointer">
-                    Buka Ruang Kurator
+                    Masuk ke Ruang Developer
                 </button>
             </form>
         </div>
@@ -765,13 +789,13 @@
     <!-- ===================================================================== -->
     <!-- TOAST NOTIFICATION                                                    -->
     <!-- ===================================================================== -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-navy-700">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
-        <span id="toastMessage">Notifikasi</span>
+    <div id="appToast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-navy-700">
+        <i id="appToastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="appToastMsg">Notifikasi</span>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- FIREBASE CLOUD FIRESTORE & APPLICATION LOGIC (MODULAR JS SDK v10+)    -->
+    <!-- FIREBASE CLOUD FIRESTORE & APPLICATION LOGIC                          -->
     <!-- ===================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -782,11 +806,11 @@
             addDoc,
             updateDoc,
             deleteDoc,
+            setDoc,
             doc,
             writeBatch
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-        // Konfigurasi Firebase Resmi Proyek catvari-cipta-directory-unair
         const firebaseConfig = {
             apiKey: "AIzaSyAi-GuWOBIRSrstXfgi3lp6Xi8dX3mQnmY",
             authDomain: "catvari-cipta-directory-unair.firebaseapp.com",
@@ -797,32 +821,36 @@
             measurementId: "G-V6V7SV7RE3"
         };
 
-        // Inisialisasi Firebase
+        const OFFICIAL_WA = "6282229525352";
+
         let db = null;
-        let booksColRef = null;
-        let usingLocalFallback = false;
+        let booksRef = null;
+        let servicesRef = null;
+        let securityDocRef = null;
+        let offlineMode = false;
 
         try {
             const app = initializeApp(firebaseConfig);
             db = getFirestore(app);
-            booksColRef = collection(db, "catvari_books");
-        } catch (err) {
-            console.warn("Firebase initialization fallback:", err);
-            usingLocalFallback = true;
+            booksRef = collection(db, "catvari_books");
+            servicesRef = collection(db, "catvari_services");
+            securityDocRef = doc(db, "catvari_settings", "security");
+        } catch (e) {
+            offlineMode = true;
         }
 
-        // 12 Data Buku Awal Autentik Penerbit Catvari Cipta
-        const INITIAL_CATVARI_BOOKS = [
+        const SEED_BOOKS = [
             {
-                title: "Metodologi Penelitian Pendidikan Kuantitatif, Kualitatif, dan R&D",
-                author: "Dr. H. Ahmad Fauzi, M.Pd.",
+                title: "Pengelolaan Mutu Terpadu Pesantren Modern & Salaf: Sistem Penjaminan Mutu Khas Pesantren",
+                author: "Tria Yuanita, S.Si., Nila Nabilatul Rizqiya, S.Pd., M. Yusuf Hakim Zein, S.Ag.",
                 isbn: "978-623-8912-01-8",
                 subject: "Pendidikan & Keguruan",
-                ddc: "370.72 FAU m",
-                year: 2024,
-                pages: "xiv + 218 hlm",
-                format: "Buku Ajar (Cetak & E-Book)",
-                synopsis: "Panduan komprehensif penyusunan rancangan penelitian pendidikan modern dilengkapi instrumen validasi, teknik analisis data campuran, serta contoh aplikasi pada penelitian tindakan kelas."
+                ddc: "371.2 YUA p",
+                year: 2025,
+                pages: "163 hlm",
+                price: "Rp 75.000",
+                coverUrl: "",
+                synopsis: "Membahas pengembangan sistem pengelolaan mutu pendidikan pesantren yang profesional, adaptif, dan berkelanjutan berbasis Total Quality Management (TQM) serta nilai-nilai keislaman."
             },
             {
                 title: "Hukum Administrasi Negara dan Reformasi Pelayanan Publik Digital",
@@ -832,30 +860,33 @@
                 ddc: "342.06 KUS h",
                 year: 2024,
                 pages: "x + 186 hlm",
-                format: "Buku Referensi (Cetak & E-Book)",
+                price: "Rp 80.000",
+                coverUrl: "",
                 synopsis: "Mengkaji landasan yuridis transformasi tata kelola pemerintahan berbasis elektronik (SPBE), perlindungan data pribadi warga negara, dan akuntabilitas keputusan tata usaha negara."
             },
             {
-                title: "Manajemen Keuangan Syariah dan Inovasi Fintech di Era Ekonomi Digital",
+                title: "Reaktualisasi Fikih Muamalah dalam Ekonomi Modern",
                 author: "Muhammad Rizky Pratama, S.E., M.S.A.",
                 isbn: "978-623-8912-03-2",
                 subject: "Manajemen & Ekonomi",
-                ddc: "332.1 PRA m",
+                ddc: "332.1 PRA r",
                 year: 2025,
-                pages: "xii + 204 hlm",
-                format: "Monograf (Cetak & E-Book)",
-                synopsis: "Analisis mendalam mengenai tata kelola instrumen keuangan syariah kontemporer, pembiayaan UMKM halal, serta mitigasi risiko pada platform peer-to-peer lending syariah."
+                pages: "xii + 192 hlm",
+                price: "Rp 70.000",
+                coverUrl: "",
+                synopsis: "Analisis mendalam mengenai tata kelola instrumen keuangan syariah kontemporer, pembiayaan UMKM halal, serta inovasi transaksi digital syariah."
             },
             {
-                title: "Asuhan Keperawatan Medikal Bedah: Pendekatan Evidence-Based Practice",
+                title: "Penatalaksanaan Keperawatan Pasien Stroke di Ruang Intensif",
                 author: "Ns. Siti Nurhaliza, S.Kep., M.Kep.",
                 isbn: "978-623-8912-04-9",
                 subject: "Kesehatan & Keperawatan",
-                ddc: "610.73 NUR a",
+                ddc: "610.73 NUR p",
                 year: 2024,
-                pages: "xvi + 242 hlm",
-                format: "Buku Ajar (Cetak & E-Book)",
-                synopsis: "Buku ajar klinis untuk mahasiswa keperawatan dan praktisi rumah sakit yang mengintegrasikan standar diagnosis keperawatan (SDKI, SLKI, SIKI) dengan temuan riset klinis terkini."
+                pages: "xvi + 210 hlm",
+                price: "Rp 65.000",
+                coverUrl: "",
+                synopsis: "Panduan klinis untuk mahasiswa keperawatan dan praktisi rumah sakit yang mengintegrasikan standar diagnosis keperawatan (SDKI, SLKI, SIKI) dengan temuan riset klinis terkini."
             },
             {
                 title: "Rekayasa Perangkat Lunak Berbasis Cloud dan Arsitektur Microservices",
@@ -865,8 +896,9 @@
                 ddc: "005.1 NUG r",
                 year: 2025,
                 pages: "x + 194 hlm",
-                format: "Buku Referensi (Cetak & E-Book)",
-                synopsis: "Membahas perancangan sistem informasi terdistribusi yang skalabel, orkestrasi kontainer, keamanan API, serta pola integrasi basis data real-time untuk aplikasi skala enterprise."
+                price: "Rp 85.000",
+                coverUrl: "",
+                synopsis: "Membahas perancangan sistem informasi terdistribusi yang skalabel, orkestrasi kontainer, keamanan API, serta pola integrasi basis data real-time untuk aplikasi modern."
             },
             {
                 title: "Literasi Informasi Digital dan Manajemen Pengetahuan Perpustakaan Modern",
@@ -876,19 +908,21 @@
                 ddc: "025.04 WIJ l",
                 year: 2025,
                 pages: "xii + 176 hlm",
-                format: "Buku Referensi (Cetak & E-Book)",
+                price: "Rp 75.000",
+                coverUrl: "",
                 synopsis: "Mengulas strategi pengorganisasian informasi digital, sistem temu kembali informasi (OPAC), kurasi repositori institusi, serta penguatan literasi kritis masyarakat akademik."
             },
             {
-                title: "Strategi Pembelajaran Diferensiasi pada Implementasi Kurikulum Merdeka",
-                author: "Dra. Endang Sulistyowati, M.Pd.",
+                title: "Isu Mutakhir Pembelajaran Bahasa dan Sastra Indonesia",
+                author: "Prof. Dr. Sugeng Priyanto, M.Pd. & Dr. Zainal Fanani, M.Pd.",
                 isbn: "978-623-8912-07-0",
                 subject: "Pendidikan & Keguruan",
-                ddc: "375.001 SUL s",
-                year: 2024,
-                pages: "x + 162 hlm",
-                format: "Buku Praktis Pendidikan",
-                synopsis: "Menyajikan rancangan modul ajar adaptif, asesmen diagnostik awal, dan praktik baik pembelajaran berdiferensiasi di jenjang pendidikan dasar hingga menengah."
+                ddc: "499.221 PRI i",
+                year: 2025,
+                pages: "x + 178 hlm",
+                price: "Rp 75.000",
+                coverUrl: "",
+                synopsis: "Menyajikan inovasi pedagogi bahasa, literasi digital dalam pembelajaran sastra, serta pengembangan bahan ajar adaptif di era kurikulum merdeka."
             },
             {
                 title: "Perlindungan Hukum Hak Kekayaan Intelektual atas Karya Cipta Digital",
@@ -898,19 +932,21 @@
                 ddc: "346.048 SET p",
                 year: 2025,
                 pages: "xiv + 190 hlm",
-                format: "Monograf (Cetak & E-Book)",
+                price: "Rp 80.000",
+                coverUrl: "",
                 synopsis: "Tinjauan komprehensif prosedur pencatatan ciptaan pada DJKI, lisensi Creative Commons, serta penegakan hak moral dan hak ekonomi pencipta di ruang digital."
             },
             {
-                title: "Kewirausahaan Sosial dan Pemberdayaan Ekonomi Kreatif Berbasis Lokal",
+                title: "Manajemen Sumber Daya Manusia dan Kepemimpinan Kharismatik Kyai di Era Industri 4.0",
                 author: "Dr. Fitria Rahmawati, S.E., M.M.",
                 isbn: "978-623-8912-09-4",
                 subject: "Manajemen & Ekonomi",
-                ddc: "658.42 RAH k",
+                ddc: "658.3 RAH m",
                 year: 2024,
-                pages: "xii + 180 hlm",
-                format: "Buku Referensi (Cetak & E-Book)",
-                synopsis: "Model pengembangan sociopreneurship di kawasan pesisir dan perkotaan Jawa Timur melalui penguatan rantai pasok produk kreatif dan pemasaran digital berkelanjutan."
+                pages: "xii + 184 hlm",
+                price: "Rp 70.000",
+                coverUrl: "",
+                synopsis: "Kajian kepemimpinan transformasional dan pengelolaan sumber daya insani pada lembaga pendidikan Islam menghadapi tantangan Society 5.0."
             },
             {
                 title: "Gizi Klinik dan Pencegahan Stunting Berbasis Pangan Lokal Nusantara",
@@ -920,7 +956,8 @@
                 ddc: "613.2 SAR g",
                 year: 2025,
                 pages: "x + 168 hlm",
-                format: "Buku Referensi (Cetak & E-Book)",
+                price: "Rp 75.000",
+                coverUrl: "",
                 synopsis: "Formulasi intervensi gizi seimbang 1000 Hari Pertama Kehidupan dengan memanfaatkan sumber protein dan mikronutrien pangan lokal berdaya saing tinggi."
             },
             {
@@ -931,269 +968,416 @@
                 ddc: "628.5 SAN t",
                 year: 2024,
                 pages: "xvi + 230 hlm",
-                format: "Buku Referensi (Cetak & E-Book)",
+                price: "Rp 90.000",
+                coverUrl: "",
                 synopsis: "Penerapan teknologi filtrasi membran, bioremediasi, dan pemanfaatan ulang produk samping industri manufaktur menuju target emisi nol bersih."
             },
             {
-                title: "Jejak Aksara di Tepi Kalimas: Antologi Esai Budaya & Sastra Surabaya",
-                author: "Komunitas Penulis Catvari (Ed. Arif Budiman)",
+                title: "Sejuta Kisah dalam Pelukan Bumi: Antologi Cerita & Projek Kokurikuler",
+                author: "Komunitas Penulis Catvari",
                 isbn: "978-623-8912-12-4",
                 subject: "Sastra & Fiksi",
-                ddc: "899.221 BUD j",
+                ddc: "899.221 KOM s",
                 year: 2025,
-                pages: "viii + 154 hlm",
-                format: "Antologi & Esai Sastra",
-                synopsis: "Kumpulan esai sastra dan refleksi sejarah maritim yang merekam denyut literasi, arsitektur kota tua, serta dinamika sosial masyarakat Surabaya."
+                pages: "viii + 160 hlm",
+                price: "Rp 90.000",
+                coverUrl: "",
+                synopsis: "Kumpulan cerita inspiratif dan refleksi ekologi yang ditulis oleh pelajar dan pendidik sebagai luaran projek penguatan literasi kreatif."
             }
         ];
 
-        // Data Lokasi Cabang Operasional Penerbit Catvari Cipta
-        const CATVARI_BRANCHES = [
+        const SEED_SERVICES = [
             {
-                id: "pusat-surabaya",
+                title: "Paket Buku ISBN",
+                badge: "Paket A • Naskah Siap Terbit",
+                price: "Rp 350.000,-",
+                imageUrl: "",
+                ctaText: "Pesan Paket Buku ISBN",
+                description: "Paket penerbitan resmi bagi dosen, guru, maupun penulis umum yang telah memiliki naskah siap terbit untuk mendapatkan ISBN resmi Perpusnas RI.",
+                features: [
+                    "Pendaftaran ISBN & Barcode Resmi Perpusnas RI",
+                    "Desain Sampul (Cover) Eksklusif",
+                    "Tata Letak (Layout) Standar Penerbitan",
+                    "E-Book PDF & Sertifikat Terbit Resmi",
+                    "Publikasi di Katalog Resmi Penerbit Catvari Cipta"
+                ]
+            },
+            {
+                title: "Layanan Konversi Skripsi / Tesis",
+                badge: "Paket A • Konversi Karya Ilmiah",
+                price: "Rp 500.000,-",
+                imageUrl: "",
+                ctaText: "Konversi Skripsi / Tesis Sekarang",
+                description: "Ubah laporan skripsi atau tesis Anda menjadi buku referensi atau monograf ber-ISBN yang menarik dan bernilai kredit akademik.",
+                features: [
+                    "Desain Cover Eksklusif & Profesional",
+                    "Konversi Struktur Bab Skripsi/Tesis ke Format Buku",
+                    "Editing Bahasa & Penyuntingan Naskah",
+                    "Free All-Use Konten & Pendaftaran ISBN Resmi",
+                    "Bukti Cetak & Versi Digital E-Book"
+                ]
+            },
+            {
+                title: "Layanan Konversi Disertasi",
+                badge: "Paket B • Konversi Karya Ilmiah",
+                price: "Rp 1.000.000,-",
+                imageUrl: "",
+                ctaText: "Konversi Disertasi Sekarang",
+                description: "Pendampingan intensif konversi disertasi doktoral menjadi buku monograf atau referensi ilmiah berstandar nasional untuk pemenuhan BKD/KUM.",
+                features: [
+                    "Desain Cover Eksklusif Akademik",
+                    "Konversi Struktur Disertasi Mendalam",
+                    "Editing Substansi, Proofreading & Layouting Premium",
+                    "Free All-Use Konten & Pengurusan ISBN Perpusnas",
+                    "Sertifikat Penulis & Indeksasi Katalog Digital"
+                ]
+            },
+            {
+                title: "Layanan Penyusunan Buku",
+                badge: "Layanan Baru • Pendampingan Penulisan",
+                price: "Rp 1.000.000,-",
+                imageUrl: "",
+                ctaText: "Konsultasi Penyusunan Buku",
+                description: "Pendampingan komprehensif mulai dari perancangan kerangka (outline) buku, penyusunan draf naskah, hingga siap cetak ber-ISBN.",
+                features: [
+                    "Pendampingan Perancangan Outline & Struktur Bab",
+                    "Penyusunan & Pengembangan Naskah Terstruktur",
+                    "Desain Cover & Tata Letak (Layout) Lengkap",
+                    "Editing Menyeluruh & Pengurusan ISBN Resmi",
+                    "Konsultasi Langsung dengan Tim Redaksi"
+                ]
+            },
+            {
+                title: "Bundling Penerbitan ISBN + Pencatatan HaKI",
+                badge: "Perlindungan Hak Cipta DJKI",
+                price: "Hubungi Redaksi",
+                imageUrl: "",
+                ctaText: "Konsultasi Bundling ISBN + HaKI",
+                description: "Perlindungan hukum ganda bagi karya tulis ilmiah Anda: terbit resmi ber-ISBN sekaligus tercatat hak ciptanya di DJKI Kemenkumham RI.",
+                features: [
+                    "Seluruh Fasilitas Penerbitan Buku Ber-ISBN",
+                    "Pemberkasan & Pengajuan Surat Pencatatan Ciptaan DJKI",
+                    "Sertifikat HaKI Resmi Atas Nama Penulis",
+                    "Indeksasi Google Scholar & Katalog OPAC",
+                    "Bukti Cetak Eksemplar & File E-Book"
+                ]
+            },
+            {
+                title: "Alur Penerbitan Naskah (File Siap & Belum Siap)",
+                badge: "Panduan Proses Penerbitan",
+                price: "Gratis Konsultasi",
+                imageUrl: "",
+                ctaText: "Tanya Alur Penerbitan via WA",
+                description: "Tersedia dua jalur penerbitan fleksibel: Alur 1 untuk naskah siap layout/PDF (±2–3 minggu) dan Alur 2 untuk naskah mentah yang membutuhkan penyuntingan penuh (±1 bulan).",
+                features: [
+                    "Alur 1 (File Siap): Review Naskah → Layout & Cover → Pengajuan ISBN → Cetak & Kirim",
+                    "Alur 2 (Belum Siap): Konsultasi Konsep → Editing & Konversi → Desain & Layout → ISBN & Cetak",
+                    "Transparansi Progres di Setiap Tahapan",
+                    "Dukungan Print-on-Demand Tanpa Minimal Cetak Tinggi"
+                ]
+            }
+        ];
+
+        const BRANCHES_DATA = [
+            {
+                id: "surabaya-pusat",
                 badge: "Kantor Pusat & Redaksi",
                 title: "Kantor Pusat & Redaksi Surabaya",
                 shortDesc: "Kawasan Kapasari, Genteng — Pusat Penerbitan, Layouting & Administrasi ISBN",
                 address: "Jl. Kapasari, Kec. Genteng, Kota Surabaya, Jawa Timur 60273",
                 hours: "Senin – Sabtu, 08.00 – 17.00 WIB",
-                phone: "+62 857-3099-2811",
                 embedUrl: "https://maps.google.com/maps?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur&t=&z=15&ie=UTF8&iwloc=&output=embed",
                 gmapsUrl: "https://maps.google.com/?q=Jl.+Kapasari,+Genteng,+Surabaya,+Jawa+Timur"
             },
             {
-                id: "hub-unesa",
+                id: "surabaya-unesa",
                 badge: "Hub Akademik & Kampus",
                 title: "Hub Akademik & Inkubator UNESA",
                 shortDesc: "Kawasan Kampus UNESA Lidah Wetan — Layanan Naskah Dosen & Mahasiswa",
                 address: "Kawasan Kampus UNESA Lidah Wetan, Kec. Lakarsantri, Surabaya, Jawa Timur 60213",
                 hours: "Senin – Jumat, 09.00 – 16.00 WIB",
-                phone: "+62 857-3099-2811",
                 embedUrl: "https://maps.google.com/maps?q=Universitas+Negeri+Surabaya+Lidah+Wetan&t=&z=15&ie=UTF8&iwloc=&output=embed",
                 gmapsUrl: "https://maps.google.com/?q=Universitas+Negeri+Surabaya+Lidah+Wetan"
             },
             {
-                id: "unit-sidoarjo",
+                id: "sidoarjo-unit",
                 badge: "Unit Layanan & Distribusi",
                 title: "Unit Layanan & Distribusi Sidoarjo",
                 shortDesc: "Koridor Waru – Kota Sidoarjo — Konsultasi Naskah & Pengambilan Bukti Cetak",
                 address: "Kec. Waru / Kota Sidoarjo, Kabupaten Sidoarjo, Jawa Timur 61256",
                 hours: "Senin – Sabtu, 08.30 – 16.30 WIB",
-                phone: "+62 857-3099-2811",
                 embedUrl: "https://maps.google.com/maps?q=Waru,+Kabupaten+Sidoarjo,+Jawa+Timur&t=&z=14&ie=UTF8&iwloc=&output=embed",
                 gmapsUrl: "https://maps.google.com/?q=Waru,+Kabupaten+Sidoarjo,+Jawa+Timur"
             },
             {
-                id: "unit-gresik",
+                id: "gresik-unit",
                 badge: "Unit Mitra & Percetakan",
                 title: "Unit Mitra & Produksi Gresik",
                 shortDesc: "Kawasan Kebomas, Gresik — Dukungan Produksi Cetak & Distribusi Wilayah Utara",
                 address: "Kec. Kebomas, Kabupaten Gresik, Jawa Timur 61124",
                 hours: "Senin – Jumat, 08.30 – 16.00 WIB",
-                phone: "+62 857-3099-2811",
                 embedUrl: "https://maps.google.com/maps?q=Kebomas,+Kabupaten+Gresik,+Jawa+Timur&t=&z=14&ie=UTF8&iwloc=&output=embed",
                 gmapsUrl: "https://maps.google.com/?q=Kebomas,+Kabupaten+Gresik,+Jawa+Timur"
             }
         ];
 
-        // State Aplikasi
-        let allBooks = [];
-        let selectedSubject = "Semua Subjek";
-        let isCuratorMode = false;
-        const CURATOR_PIN = "2026";
-        const LOCAL_STORAGE_KEY = "catvari_cipta_books_cache_v2";
+        let booksList = [];
+        let servicesList = [];
+        let activeSubject = "Semua Subjek";
+        let curatorActive = false;
+        let activeCuratorPin = localStorage.getItem("catvari_custom_pin") || "2026";
 
-        // Palet Sampul Buku Otomatis Berdasarkan Subjek
-        function getSubjectTheme(subject) {
-            const map = {
-                "Pendidikan & Keguruan": { bg: "from-navy-900 to-blue-800", badge: "bg-blue-50 text-blue-900 border-blue-200" },
-                "Hukum & Kebijakan Publik": { bg: "from-slate-900 to-navy-800", badge: "bg-slate-100 text-slate-900 border-slate-300" },
-                "Manajemen & Ekonomi": { bg: "from-emerald-950 to-teal-800", badge: "bg-emerald-50 text-emerald-900 border-emerald-200" },
-                "Teknik & Sains Terapan": { bg: "from-indigo-950 to-navy-800", badge: "bg-indigo-50 text-indigo-900 border-indigo-200" },
-                "Kesehatan & Keperawatan": { bg: "from-cyan-950 to-sky-800", badge: "bg-cyan-50 text-cyan-900 border-cyan-200" },
-                "Sosial & Humaniora": { bg: "from-amber-950 to-orange-800", badge: "bg-amber-50 text-amber-900 border-amber-200" },
-                "Sastra & Fiksi": { bg: "from-rose-950 to-purple-900", badge: "bg-rose-50 text-rose-900 border-rose-200" }
+        const LS_BOOKS = "catvari_books_cache_v4";
+        const LS_SERVICES = "catvari_services_cache_v4";
+
+        function getSubjectPalette(subject) {
+            const palettes = {
+                "Pendidikan & Keguruan": { grad: "from-navy-900 to-blue-800", pill: "bg-blue-50 text-blue-900 border-blue-200" },
+                "Hukum & Kebijakan Publik": { grad: "from-slate-900 to-navy-800", pill: "bg-slate-100 text-slate-900 border-slate-300" },
+                "Manajemen & Ekonomi": { grad: "from-emerald-950 to-teal-800", pill: "bg-emerald-50 text-emerald-900 border-emerald-200" },
+                "Teknik & Sains Terapan": { grad: "from-indigo-950 to-navy-800", pill: "bg-indigo-50 text-indigo-900 border-indigo-200" },
+                "Kesehatan & Keperawatan": { grad: "from-cyan-950 to-sky-800", pill: "bg-cyan-50 text-cyan-900 border-cyan-200" },
+                "Sosial & Humaniora": { grad: "from-amber-950 to-orange-800", pill: "bg-amber-50 text-amber-900 border-amber-200" },
+                "Agama & Keislaman": { grad: "from-emerald-900 to-green-700", pill: "bg-emerald-50 text-emerald-900 border-emerald-200" },
+                "Sastra & Fiksi": { grad: "from-rose-950 to-purple-900", pill: "bg-rose-50 text-rose-900 border-rose-200" }
             };
-            return map[subject] || { bg: "from-navy-950 to-navy-800", badge: "bg-snow-100 text-navy-900 border-snow-300" };
+            return palettes[subject] || { grad: "from-navy-950 to-navy-800", pill: "bg-snow-100 text-navy-900 border-snow-300" };
         }
 
-        // Sinkronisasi Real-Time Firebase Cloud Firestore
-        function initRealtimeCatalog() {
-            if (db && booksColRef && !usingLocalFallback) {
-                onSnapshot(booksColRef, (snapshot) => {
-                    if (snapshot.empty) {
-                        // Jika Firestore masih kosong, tampilkan 12 buku awal di UI agar pengunjung tidak melihat layar kosong
-                        const localSaved = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "null");
-                        if (localSaved && localSaved.length > 0) {
-                            allBooks = localSaved;
-                        } else {
-                            allBooks = INITIAL_CATVARI_BOOKS.map((b, i) => ({
-                                ...b,
-                                id: `seed-preview-${i}`,
-                                createdAt: Date.now() - i * 1000,
-                                isPreviewSeed: true
-                            }));
-                        }
-                        updateSyncBadge("Cloud Siap (Belum Di-seed)", "bg-amber-500/20 text-amber-300 border-amber-500/30");
-                    } else {
-                        allBooks = snapshot.docs.map(d => ({
-                            id: d.id,
-                            ...d.data()
-                        }));
-                        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allBooks));
-                        updateSyncBadge("Firebase Cloud Terhubung", "bg-emerald-500/20 text-emerald-300 border-emerald-500/30");
+        // =====================================================================
+        // IMAGE UPLOAD & COMPRESSION HELPER
+        // =====================================================================
+        window.processImageUpload = function(event, targetInputId, previewContainerId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const MAX_W = 420;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > MAX_W) {
+                        h = Math.round((h * MAX_W) / w);
+                        w = MAX_W;
                     }
-                    populateFilterOptions();
-                    applyCatalogFilters();
-                }, (error) => {
-                    console.warn("Firestore listener error, beralih ke localStorage:", error);
-                    usingLocalFallback = true;
-                    updateSyncBadge("Mode Penyimpanan Lokal", "bg-amber-500/20 text-amber-300 border-amber-500/30");
-                    loadFromLocalFallback();
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL("image/jpeg", 0.78);
+                    document.getElementById(targetInputId).value = compressed;
+                    refreshImagePreview(targetInputId, previewContainerId);
+                    notifyUser("Gambar berhasil dikompres & siap disimpan!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.refreshImagePreview = function(inputId, previewContainerId) {
+            const val = document.getElementById(inputId).value.trim();
+            const box = document.getElementById(previewContainerId);
+            if (!box) return;
+            if (val) {
+                box.innerHTML = `<img src="${val}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[9px] text-rose-300\\'>URL tidak valid</span>'">`;
+            } else {
+                box.innerHTML = `<i class="fa-solid fa-image text-brand-orange text-lg mb-1"></i><span class="text-[9px] text-snow-200">Pratinjau</span>`;
+            }
+        };
+
+        // =====================================================================
+        // FIREBASE REAL-TIME SYNC (BOOKS, SERVICES & DYNAMIC PIN)
+        // =====================================================================
+        function connectCloudFirestore() {
+            if (db && booksRef && servicesRef && securityDocRef && !offlineMode) {
+                // Sync Security PIN
+                onSnapshot(securityDocRef, (docSnap) => {
+                    if (docSnap.exists() && docSnap.data().pin) {
+                        activeCuratorPin = String(docSnap.data().pin);
+                        localStorage.setItem("catvari_custom_pin", activeCuratorPin);
+                        const pinEl = document.getElementById("currentPinDisplay");
+                        if (pinEl) pinEl.textContent = activeCuratorPin;
+                    }
+                }, () => {});
+
+                // Sync Books
+                onSnapshot(booksRef, (snapshot) => {
+                    if (snapshot.empty) {
+                        const localB = JSON.parse(localStorage.getItem(LS_BOOKS) || "null");
+                        booksList = (localB && localB.length > 0)
+                            ? localB
+                            : SEED_BOOKS.map((b, i) => ({ ...b, id: `seed-b-${i}`, createdAt: Date.now() - i * 1000 }));
+                    } else {
+                        booksList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        localStorage.setItem(LS_BOOKS, JSON.stringify(booksList));
+                    }
+                    buildFilterControls();
+                    filterCatalog();
+                }, () => {
+                    offlineMode = true;
+                    loadOfflineData();
+                });
+
+                // Sync Services
+                onSnapshot(servicesRef, (snapshot) => {
+                    if (snapshot.empty) {
+                        const localS = JSON.parse(localStorage.getItem(LS_SERVICES) || "null");
+                        servicesList = (localS && localS.length > 0)
+                            ? localS
+                            : SEED_SERVICES.map((s, i) => ({ ...s, id: `seed-s-${i}`, createdAt: Date.now() + i * 1000 }));
+                    } else {
+                        servicesList = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                        localStorage.setItem(LS_SERVICES, JSON.stringify(servicesList));
+                    }
+                    renderServices();
+                }, () => {
+                    servicesList = SEED_SERVICES.map((s, i) => ({ ...s, id: `seed-s-${i}`, createdAt: Date.now() + i * 1000 }));
+                    renderServices();
                 });
             } else {
-                loadFromLocalFallback();
+                loadOfflineData();
             }
         }
 
-        function loadFromLocalFallback() {
-            const cached = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || "null");
-            if (cached && cached.length > 0) {
-                allBooks = cached;
-            } else {
-                allBooks = INITIAL_CATVARI_BOOKS.map((b, i) => ({
-                    ...b,
-                    id: `local-${i + 1}`,
-                    createdAt: Date.now() - i * 1000
-                }));
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allBooks));
-            }
-            populateFilterOptions();
-            applyCatalogFilters();
+        function loadOfflineData() {
+            const localB = JSON.parse(localStorage.getItem(LS_BOOKS) || "null");
+            booksList = (localB && localB.length > 0)
+                ? localB
+                : SEED_BOOKS.map((b, i) => ({ ...b, id: `local-b-${i}`, createdAt: Date.now() - i * 1000 }));
+
+            const localS = JSON.parse(localStorage.getItem(LS_SERVICES) || "null");
+            servicesList = (localS && localS.length > 0)
+                ? localS
+                : SEED_SERVICES.map((s, i) => ({ ...s, id: `local-s-${i}`, createdAt: Date.now() + i * 1000 }));
+
+            buildFilterControls();
+            filterCatalog();
+            renderServices();
         }
 
-        function updateSyncBadge(text, classes) {
-            const badge = document.getElementById("firebaseSyncBadge");
-            if (!badge) return;
-            badge.className = `inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${classes}`;
-            badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span> ${text}`;
-        }
-
-        // Populate Subject Pills & Year Dropdown
-        function populateFilterOptions() {
-            const subjects = ["Semua Subjek", ...new Set(allBooks.map(b => b.subject).filter(Boolean))];
-            const pillsContainer = document.getElementById("subjectPillsContainer");
-            pillsContainer.innerHTML = subjects.map(subj => {
-                const isActive = subj === selectedSubject;
+        // =====================================================================
+        // OPAC CATALOG RENDERING & FILTERING
+        // =====================================================================
+        function buildFilterControls() {
+            const subjects = ["Semua Subjek", ...new Set(booksList.map(b => b.subject).filter(Boolean))];
+            document.getElementById("subjectChipsBar").innerHTML = subjects.map(s => {
+                const active = s === activeSubject;
                 return `
-                    <button onclick="selectSubjectFilter('${subj.replace(/'/g, "\\'")}')"
+                    <button onclick="setSubjectFilter('${s.replace(/'/g, "\\'")}')"
                             class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
-                                isActive
-                                ? "bg-brand-orange text-white shadow-xs"
-                                : "bg-snow-100 hover:bg-snow-200 text-navy-800 border border-snow-300"
+                                active ? "bg-brand-orange text-white shadow-xs" : "bg-snow-100 hover:bg-snow-200 text-navy-900 border border-snow-300"
                             }">
-                        ${subj}
+                        ${s}
                     </button>
                 `;
             }).join("");
 
-            const yearSelect = document.getElementById("yearFilter");
-            const currentYearVal = yearSelect.value;
-            const years = [...new Set(allBooks.map(b => b.year).filter(Boolean))].sort((a, b) => b - a);
+            const yearSelect = document.getElementById("yearSelectFilter");
+            const prevYear = yearSelect.value;
+            const years = [...new Set(booksList.map(b => b.year).filter(Boolean))].sort((a, b) => b - a);
             yearSelect.innerHTML = `<option value="all">Semua Tahun Terbit</option>` +
                 years.map(y => `<option value="${y}">${y}</option>`).join("");
-            if (years.map(String).includes(currentYearVal)) {
-                yearSelect.value = currentYearVal;
-            }
+            if (years.map(String).includes(prevYear)) yearSelect.value = prevYear;
         }
 
-        window.selectSubjectFilter = function(subj) {
-            selectedSubject = subj;
-            populateFilterOptions();
-            applyCatalogFilters();
+        window.setSubjectFilter = function(subj) {
+            activeSubject = subj;
+            buildFilterControls();
+            filterCatalog();
         };
 
-        window.applyCatalogFilters = function() {
-            const query = document.getElementById("searchInput").value.trim().toLowerCase();
-            const yearVal = document.getElementById("yearFilter").value;
-            const sortVal = document.getElementById("sortFilter").value;
+        window.filterCatalog = function() {
+            const q = document.getElementById("searchQueryInput").value.trim().toLowerCase();
+            const yr = document.getElementById("yearSelectFilter").value;
+            const sort = document.getElementById("sortSelectFilter").value;
 
-            let filtered = allBooks.filter(book => {
-                const matchSubject = selectedSubject === "Semua Subjek" || book.subject === selectedSubject;
-                const matchYear = yearVal === "all" || String(book.year) === yearVal;
-                const haystack = `${book.title} ${book.author} ${book.isbn} ${book.ddc} ${book.subject} ${book.synopsis}`.toLowerCase();
-                const matchQuery = !query || haystack.includes(query);
-                return matchSubject && matchYear && matchQuery;
+            let filtered = booksList.filter(b => {
+                const okSubj = activeSubject === "Semua Subjek" || b.subject === activeSubject;
+                const okYear = yr === "all" || String(b.year) === yr;
+                const text = `${b.title} ${b.author} ${b.isbn} ${b.ddc} ${b.subject} ${b.synopsis}`.toLowerCase();
+                const okQuery = !q || text.includes(q);
+                return okSubj && okYear && okQuery;
             });
 
-            if (sortVal === "title-asc") {
+            if (sort === "oldest") {
+                filtered.sort((a, b) => (a.year || 0) - (b.year || 0));
+            } else if (sort === "title-asc") {
                 filtered.sort((a, b) => (a.title || "").localeCompare(b.title || "", "id"));
-            } else if (sortVal === "ddc-asc") {
+            } else if (sort === "ddc-asc") {
                 filtered.sort((a, b) => (a.ddc || "").localeCompare(b.ddc || "", "id"));
             } else {
                 filtered.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             }
 
-            const resetBtn = document.getElementById("resetFilterBtn");
-            if (query || yearVal !== "all" || selectedSubject !== "Semua Subjek") {
-                resetBtn.classList.remove("hidden");
+            const clearBtn = document.getElementById("clearFilterBtn");
+            if (q || yr !== "all" || activeSubject !== "Semua Subjek") {
+                clearBtn.classList.remove("hidden");
             } else {
-                resetBtn.classList.add("hidden");
+                clearBtn.classList.add("hidden");
             }
 
-            renderBooksGrid(filtered);
+            renderBookCards(filtered);
         };
 
-        window.resetFilters = function() {
-            document.getElementById("searchInput").value = "";
-            document.getElementById("yearFilter").value = "all";
-            document.getElementById("sortFilter").value = "newest";
-            selectedSubject = "Semua Subjek";
-            populateFilterOptions();
-            applyCatalogFilters();
+        window.resetCatalogFilters = function() {
+            document.getElementById("searchQueryInput").value = "";
+            document.getElementById("yearSelectFilter").value = "all";
+            document.getElementById("sortSelectFilter").value = "newest";
+            activeSubject = "Semua Subjek";
+            buildFilterControls();
+            filterCatalog();
         };
 
-        function renderBooksGrid(books) {
-            const grid = document.getElementById("booksGrid");
-            const emptyState = document.getElementById("emptyCatalogState");
-            const countText = document.getElementById("catalogResultCount");
+        function renderBookCards(items) {
+            const grid = document.getElementById("booksGridContainer");
+            const empty = document.getElementById("noBooksFoundState");
+            document.getElementById("catalogSummaryText").textContent = `Menampilkan ${items.length} dari ${booksList.length} rekaman bibliografis ber-ISBN`;
 
-            countText.textContent = `Menampilkan ${books.length} dari ${allBooks.length} rekaman bibliografis ber-ISBN`;
-
-            if (books.length === 0) {
+            if (items.length === 0) {
                 grid.innerHTML = "";
-                emptyState.classList.remove("hidden");
+                empty.classList.remove("hidden");
                 return;
             }
-            emptyState.classList.add("hidden");
+            empty.classList.add("hidden");
 
-            grid.innerHTML = books.map(book => {
-                const theme = getSubjectTheme(book.subject);
-                const curatorControls = isCuratorMode ? `
+            grid.innerHTML = items.map(book => {
+                const pal = getSubjectPalette(book.subject);
+                const hasCover = book.coverUrl && book.coverUrl.trim() !== "";
+
+                const coverNode = hasCover
+                    ? `<div class="w-20 h-28 rounded-r-lg rounded-l-xs bg-snow-200 shrink-0 book-cover-shadow overflow-hidden border border-snow-300">
+                           <img src="${book.coverUrl}" alt="${book.title}" class="w-full h-full object-cover"
+                                onerror="this.parentElement.innerHTML='<div class=\\'w-full h-full bg-gradient-to-br ${pal.grad} text-white p-2 flex flex-col justify-between\\'><span class=\\'text-[7px] font-bold text-brand-orange\\'>CATVARI CIPTA</span><span class=\\'text-[8px] font-bold line-clamp-4\\'>${(book.title || '').replace(/'/g, '')}</span><span class=\\'text-[7px]\\'>${book.year}</span></div>'">
+                       </div>`
+                    : `<div class="w-20 h-28 rounded-r-lg rounded-l-xs bg-gradient-to-br ${pal.grad} text-white p-2.5 flex flex-col justify-between shrink-0 book-cover-shadow select-none">
+                           <span class="text-[8px] font-bold uppercase tracking-widest text-brand-orange leading-tight">Catvari Cipta</span>
+                           <p class="font-display font-bold text-[9px] leading-snug line-clamp-4 text-white/95">${book.title}</p>
+                           <span class="text-[7px] text-snow-200 truncate">${book.year || 2025}</span>
+                       </div>`;
+
+                const adminActions = curatorActive ? `
                     <div class="flex items-center gap-1.5 pt-3 mt-3 border-t border-dashed border-snow-300">
-                        <button onclick="openBookFormModal('${book.id}')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-snow-100 hover:bg-navy-900 text-navy-900 hover:text-white text-xs font-semibold transition cursor-pointer">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                        <button onclick="openBookModal('${book.id}')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-snow-100 hover:bg-navy-900 text-navy-900 hover:text-white text-xs font-semibold transition cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit & Cover
                         </button>
-                        <button onclick="deleteBookRecord('${book.id}', '${(book.title || '').replace(/'/g, "\\'")}')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                        <button onclick="removeBook('${book.id}', '${(book.title || '').replace(/'/g, "\\'")}')" class="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-semibold transition cursor-pointer">
                             <i class="fa-solid fa-trash-can"></i> Hapus
                         </button>
                     </div>
                 ` : "";
 
+                const waText = encodeURIComponent(`Halo Penerbit Catvari Cipta, saya ingin menanyakan ketersediaan / memesan buku: "${book.title}" (ISBN: ${book.isbn}).`);
+
                 return `
                     <article class="bg-white rounded-2xl border border-snow-300 shadow-xs hover:shadow-lg transition-all duration-200 flex flex-col justify-between overflow-hidden group">
                         <div>
-                            <!-- Top Book Cover & Metadata Header -->
-                            <div class="p-5 pb-4 flex gap-4 bg-gradient-to-b from-snow-100/80 to-white border-b border-snow-200">
-                                <!-- Generated Academic Book Cover -->
-                                <div class="w-20 h-28 rounded-r-lg rounded-l-xs bg-gradient-to-br ${theme.bg} text-white p-2.5 flex flex-col justify-between shrink-0 book-spine-shadow select-none">
-                                    <span class="text-[8px] font-bold uppercase tracking-widest text-brand-orange leading-tight">Catvari Cipta</span>
-                                    <p class="font-display font-bold text-[9px] leading-snug line-clamp-4 text-white/95">${book.title}</p>
-                                    <span class="text-[7px] text-snow-200 truncate">${book.year || 2025}</span>
-                                </div>
-
+                            <div class="p-5 pb-4 flex gap-4 bg-gradient-to-b from-snow-100/90 to-white border-b border-snow-200">
+                                ${coverNode}
                                 <div class="min-w-0 flex-1">
                                     <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${theme.badge}">
+                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${pal.pill}">
                                             ${book.subject}
                                         </span>
                                         <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-navy-900 text-white">
@@ -1206,7 +1390,6 @@
                                 </div>
                             </div>
 
-                            <!-- Bibliographic Details -->
                             <div class="p-5 pt-4 space-y-2.5 text-xs">
                                 <div class="flex items-center gap-2 text-navy-800 font-semibold">
                                     <i class="fa-solid fa-user-pen text-brand-orange w-4 text-center"></i>
@@ -1214,7 +1397,7 @@
                                 </div>
                                 <div class="flex items-center justify-between text-slate-600">
                                     <span class="font-mono"><i class="fa-solid fa-barcode text-navy-700 mr-1.5"></i>${book.isbn}</span>
-                                    <span class="font-semibold text-navy-900">${book.year}</span>
+                                    <span class="font-bold text-brand-orange">${book.price || book.year}</span>
                                 </div>
                                 <p class="text-slate-600 leading-relaxed line-clamp-3 pt-1">
                                     ${book.synopsis}
@@ -1222,41 +1405,46 @@
                             </div>
                         </div>
 
-                        <!-- Card Actions -->
                         <div class="px-5 pb-5 pt-2">
                             <div class="flex items-center gap-2">
-                                <button onclick="openBookDetail('${book.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition cursor-pointer">
+                                <button onclick="showBookDetailModal('${book.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition cursor-pointer">
                                     <i class="fa-solid fa-circle-info text-brand-orange"></i> Detail & Sitasi
                                 </button>
-                                <a href="https://wa.me/6285730992811?text=${encodeURIComponent(`Halo Penerbit Catvari Cipta, saya ingin menanyakan ketersediaan / pemesanan buku: "${book.title}" (ISBN: ${book.isbn}).`)}"
-                                   target="_blank" rel="noopener"
+                                <a href="https://wa.me/${OFFICIAL_WA}?text=${waText}" target="_blank" rel="noopener"
                                    class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 text-xs font-semibold transition"
-                                   title="Pesan / Tanya via WhatsApp">
+                                   title="Pesan Buku via WhatsApp (+62 822-2952-5352)">
                                     <i class="fa-brands fa-whatsapp text-sm"></i>
                                 </a>
                             </div>
-                            ${curatorControls}
+                            ${adminActions}
                         </div>
                     </article>
                 `;
             }).join("");
         }
 
-        // Modal Detail Bibliografis & Sitasi APA 7th / BibTeX
-        window.openBookDetail = function(bookId) {
-            const book = allBooks.find(b => b.id === bookId);
+        window.showBookDetailModal = function(bookId) {
+            const book = booksList.find(b => b.id === bookId);
             if (!book) return;
 
-            const apaCitation = `${book.author}. (${book.year}). ${book.title}. Surabaya: Penerbit Catvari Cipta. ISBN ${book.isbn}.`;
-            const bibtexCitation = `@book{catvari_${book.year}_${book.id.slice(-4)},\n  author    = {${book.author}},\n  title     = {${book.title}},\n  publisher = {Penerbit Catvari Cipta},\n  address   = {Surabaya},\n  year      = {${book.year}},\n  isbn      = {${book.isbn}}\n}`;
+            const apa = `${book.author}. (${book.year}). ${book.title}. Surabaya: Penerbit Catvari Cipta. ISBN ${book.isbn}.`;
+            const bibtex = `@book{catvari_${book.year}_${book.id.slice(-4)},\n  author    = {${book.author}},\n  title     = {${book.title}},\n  publisher = {Penerbit Catvari Cipta},\n  address   = {Surabaya},\n  year      = {${book.year}},\n  isbn      = {${book.isbn}}\n}`;
+            const waOrder = encodeURIComponent(`Halo Tim Redaksi Penerbit Catvari Cipta, saya ingin memesan buku "${book.title}" (ISBN: ${book.isbn}).`);
 
-            const body = document.getElementById("bookDetailBody");
-            body.innerHTML = `
+            const coverTag = (book.coverUrl && book.coverUrl.trim() !== "")
+                ? `<img src="${book.coverUrl}" alt="${book.title}" class="w-24 sm:w-28 h-36 sm:h-40 object-cover rounded-xl border border-snow-300 shadow shrink-0">`
+                : "";
+
+            document.getElementById("detailModalBody").innerHTML = `
                 <div class="space-y-4">
-                    <div>
-                        <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-orangeLight text-brand-orange text-xs font-bold mb-2">${book.subject}</span>
-                        <h3 class="font-display font-extrabold text-lg sm:text-xl text-navy-900 leading-snug">${book.title}</h3>
-                        <p class="text-sm font-semibold text-navy-700 mt-1">${book.author}</p>
+                    <div class="flex gap-4 items-start">
+                        ${coverTag}
+                        <div>
+                            <span class="inline-block px-2.5 py-1 rounded-lg bg-brand-orangeLight text-brand-orange text-xs font-bold mb-2">${book.subject}</span>
+                            <h3 class="font-display font-extrabold text-lg sm:text-xl text-navy-900 leading-snug">${book.title}</h3>
+                            <p class="text-sm font-semibold text-navy-700 mt-1">${book.author}</p>
+                            ${book.price ? `<p class="text-sm font-extrabold text-brand-orange mt-1.5">${book.price}</p>` : ""}
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-snow-100 p-3.5 rounded-xl border border-snow-200 text-xs">
@@ -1279,335 +1467,515 @@
                     </div>
 
                     <div>
-                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900 mb-1.5">Abstrak / Deskripsi Bibliografis</h4>
+                        <h4 class="font-display font-bold text-xs uppercase tracking-wider text-navy-900 mb-1.5">Sinopsis / Deskripsi Bibliografis</h4>
                         <p class="text-sm text-slate-700 leading-relaxed bg-white p-3.5 rounded-xl border border-snow-200">${book.synopsis}</p>
                     </div>
 
-                    <!-- Auto Citation Box -->
                     <div class="bg-navy-950 text-white rounded-xl p-4 space-y-3">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-bold uppercase tracking-wider text-brand-orange">Sitasi Akademik Otomatis (APA 7th)</span>
-                            <button onclick="copyTextToClipboard(\`${apaCitation.replace(/`/g, "\\`")}\`, 'Sitasi APA 7th berhasil disalin!')" class="px-3 py-1 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-semibold transition cursor-pointer">
+                            <button onclick="copyCitationText(\`${apa.replace(/`/g, "\\`")}\`, 'Sitasi APA 7th berhasil disalin!')" class="px-3 py-1 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white text-xs font-semibold transition cursor-pointer">
                                 <i class="fa-regular fa-copy mr-1"></i> Salin APA
                             </button>
                         </div>
-                        <p class="text-xs text-snow-100 font-mono bg-navy-900 p-3 rounded-lg border border-navy-800 select-all">${apaCitation}</p>
+                        <p class="text-xs text-snow-100 font-mono bg-navy-900 p-3 rounded-lg border border-navy-800 select-all">${apa}</p>
 
                         <div class="flex items-center justify-between pt-1">
                             <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Format BibTeX (Mendeley / Zotero)</span>
-                            <button onclick="copyTextToClipboard(\`${bibtexCitation.replace(/`/g, "\\`")}\`, 'Format BibTeX berhasil disalin!')" class="px-3 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-snow-100 text-xs font-semibold border border-navy-600 transition cursor-pointer">
+                            <button onclick="copyCitationText(\`${bibtex.replace(/`/g, "\\`")}\`, 'Format BibTeX berhasil disalin!')" class="px-3 py-1 rounded-lg bg-navy-800 hover:bg-navy-700 text-snow-100 text-xs font-semibold border border-navy-600 transition cursor-pointer">
                                 <i class="fa-regular fa-copy mr-1"></i> Salin BibTeX
                             </button>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap justify-end gap-2.5 pt-2">
-                        <a href="https://wa.me/6285730992811?text=${encodeURIComponent(`Halo Penerbit Catvari Cipta, saya tertarik memesan buku "${book.title}" (ISBN: ${book.isbn}).`)}"
-                           target="_blank" rel="noopener"
+                    <div class="flex justify-end pt-2">
+                        <a href="https://wa.me/${OFFICIAL_WA}?text=${waOrder}" target="_blank" rel="noopener"
                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow">
-                            <i class="fa-brands fa-whatsapp text-base"></i> Pesan Buku via WhatsApp Redaksi
+                            <i class="fa-brands fa-whatsapp text-base"></i> Pesan Buku via WhatsApp Tim Redaksi
                         </a>
                     </div>
                 </div>
             `;
-            openModal("bookDetailModal");
+            openModal("detailModal");
         };
 
-        // Branch Map Directory Logic
-        function initBranchDirectory() {
-            const list = document.getElementById("branchSelectorList");
-            list.innerHTML = CATVARI_BRANCHES.map((branch, index) => `
-                <button onclick="selectBranch('${branch.id}')" id="branch-btn-${branch.id}"
-                        class="branch-card w-full text-left p-4 rounded-2xl border transition cursor-pointer ${
-                            index === 0
-                            ? "bg-navy-900 text-white border-navy-900 shadow-md"
-                            : "bg-white hover:bg-snow-100 text-navy-900 border-snow-300"
+        // =====================================================================
+        // DYNAMIC SERVICES RENDERING
+        // =====================================================================
+        function renderServices() {
+            const container = document.getElementById("servicesGridContainer");
+            const headerBtn = document.getElementById("curatorAddServiceBtnWrapper");
+            if (headerBtn) headerBtn.classList.toggle("hidden", !curatorActive);
+
+            const sorted = [...servicesList].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+            container.innerHTML = sorted.map(svc => {
+                const feats = Array.isArray(svc.features)
+                    ? svc.features
+                    : String(svc.features || "").split(/\r?\n/).filter(Boolean);
+
+                const imgBlock = (svc.imageUrl && svc.imageUrl.trim() !== "")
+                    ? `<div class="w-full h-48 bg-snow-100 border-b border-snow-200 overflow-hidden">
+                           <img src="${svc.imageUrl}" alt="${svc.title}" class="w-full h-full object-cover">
+                       </div>`
+                    : "";
+
+                const adminButtons = curatorActive ? `
+                    <div class="flex items-center gap-2 pt-3 mt-3 border-t border-dashed border-snow-300">
+                        <button onclick="openServiceModal('${svc.id}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-snow-100 hover:bg-navy-900 text-navy-900 hover:text-white text-xs font-semibold transition cursor-pointer">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Layanan
+                        </button>
+                        <button onclick="removeService('${svc.id}', '${(svc.title || '').replace(/'/g, "\\'")}')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-semibold transition cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i> Hapus
+                        </button>
+                    </div>
+                ` : "";
+
+                const waServiceText = encodeURIComponent(`Halo Penerbit Catvari Cipta, saya ingin berkonsultasi mengenai "${svc.title}" (${svc.price || "Paket Penerbitan"}).`);
+
+                return `
+                    <div class="bg-white rounded-2xl border border-snow-300 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                        <div>
+                            ${imgBlock}
+                            <div class="p-6">
+                                <span class="inline-block px-2.5 py-0.5 rounded-md bg-brand-orangeLight text-brand-orange text-[11px] font-bold uppercase tracking-wider border border-orange-200 mb-2">
+                                    ${svc.badge || "Layanan Penerbit"}
+                                </span>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 mb-1">${svc.title}</h3>
+                                ${svc.price ? `<div class="font-display font-extrabold text-base text-brand-orange mb-2.5">${svc.price}</div>` : ""}
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${svc.description}</p>
+                                <ul class="space-y-2 text-xs text-navy-800 border-t border-snow-200 pt-4">
+                                    ${feats.map(f => `
+                                        <li class="flex items-start gap-2">
+                                            <i class="fa-solid fa-circle-check text-brand-orange mt-0.5 shrink-0"></i>
+                                            <span>${f}</span>
+                                        </li>
+                                    `).join("")}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="px-6 pb-6 pt-2">
+                            <a href="https://wa.me/${OFFICIAL_WA}?text=${waServiceText}" target="_blank" rel="noopener"
+                               class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-navy-900 hover:bg-brand-orange text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+                                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i> ${svc.ctaText || "Konsultasi Paket Ini"}
+                            </a>
+                            ${adminButtons}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // =====================================================================
+        // BRANCH LOCATIONS & GOOGLE MAPS
+        // =====================================================================
+        function initBranches() {
+            document.getElementById("branchListContainer").innerHTML = BRANCHES_DATA.map((b, idx) => `
+                <button onclick="chooseBranch('${b.id}')" id="branchCard-${b.id}"
+                        class="branch-item w-full text-left p-4 rounded-2xl border transition cursor-pointer ${
+                            idx === 0 ? "bg-navy-900 text-white border-navy-900 shadow-md" : "bg-white hover:bg-snow-100 text-navy-900 border-snow-300"
                         }">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider ${index === 0 ? "text-brand-orange" : "text-brand-orange"}">${branch.badge}</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-brand-orange">${b.badge}</span>
                         <i class="fa-solid fa-chevron-right text-xs opacity-60"></i>
                     </div>
-                    <h3 class="font-display font-bold text-sm sm:text-base">${branch.title}</h3>
-                    <p class="text-xs mt-1 ${index === 0 ? "text-snow-200" : "text-slate-600"}">${branch.shortDesc}</p>
+                    <h3 class="font-display font-bold text-sm sm:text-base">${b.title}</h3>
+                    <p class="text-xs mt-1 ${idx === 0 ? "text-snow-200" : "text-slate-600"}">${b.shortDesc}</p>
                 </button>
             `).join("");
         }
 
-        window.selectBranch = function(branchId) {
-            const branch = CATVARI_BRANCHES.find(b => b.id === branchId);
-            if (!branch) return;
+        window.chooseBranch = function(id) {
+            const b = BRANCHES_DATA.find(item => item.id === id);
+            if (!b) return;
 
-            document.querySelectorAll(".branch-card").forEach(btn => {
-                btn.className = "branch-card w-full text-left p-4 rounded-2xl border transition cursor-pointer bg-white hover:bg-snow-100 text-navy-900 border-snow-300";
-                const p = btn.querySelector("p");
+            document.querySelectorAll(".branch-item").forEach(el => {
+                el.className = "branch-item w-full text-left p-4 rounded-2xl border transition cursor-pointer bg-white hover:bg-snow-100 text-navy-900 border-snow-300";
+                const p = el.querySelector("p");
                 if (p) p.className = "text-xs mt-1 text-slate-600";
             });
 
-            const activeBtn = document.getElementById(`branch-btn-${branchId}`);
-            if (activeBtn) {
-                activeBtn.className = "branch-card w-full text-left p-4 rounded-2xl border transition cursor-pointer bg-navy-900 text-white border-navy-900 shadow-md";
-                const p = activeBtn.querySelector("p");
+            const activeEl = document.getElementById(`branchCard-${id}`);
+            if (activeEl) {
+                activeEl.className = "branch-item w-full text-left p-4 rounded-2xl border transition cursor-pointer bg-navy-900 text-white border-navy-900 shadow-md";
+                const p = activeEl.querySelector("p");
                 if (p) p.className = "text-xs mt-1 text-snow-200";
             }
 
-            document.getElementById("activeBranchBadge").textContent = branch.badge;
-            document.getElementById("activeBranchTitle").textContent = branch.title;
-            document.getElementById("activeBranchAddress").textContent = branch.address;
-            document.getElementById("activeBranchHours").textContent = branch.hours;
-            document.getElementById("activeBranchPhone").textContent = branch.phone;
-            document.getElementById("activeBranchGmapsLink").href = branch.gmapsUrl;
-            document.getElementById("branchMapIframe").src = branch.embedUrl;
+            document.getElementById("branchBadgeText").textContent = b.badge;
+            document.getElementById("branchTitleText").textContent = b.title;
+            document.getElementById("branchAddressText").textContent = b.address;
+            document.getElementById("branchHoursText").textContent = b.hours;
+            document.getElementById("branchExternalMapBtn").href = b.gmapsUrl;
+            document.getElementById("branchGoogleMapFrame").src = b.embedUrl;
         };
 
         // =====================================================================
-        // CURATOR & DEVELOPER CONSOLE LOGIC (PIN: 2026 & ?admin=true)
+        // CURATOR & DEVELOPER AUTH + DYNAMIC PIN CHANGE
         // =====================================================================
-        function checkUrlAdminParam() {
+        function checkAdminQueryParam() {
             const params = new URLSearchParams(window.location.search);
-            if (params.get("admin") === "true") {
-                openPinModal();
-            }
+            if (params.get("admin") === "true") openPinLoginModal();
         }
 
-        window.openPinModal = function() {
-            if (isCuratorMode) {
-                showToast("Anda sudah berada dalam Mode Kurator & Developer.");
+        window.openPinLoginModal = function() {
+            if (curatorActive) {
+                openModal("unifiedToolsModal");
                 return;
             }
-            document.getElementById("curatorPinInput").value = "";
-            openModal("pinAuthModal");
-            setTimeout(() => document.getElementById("curatorPinInput").focus(), 100);
+            document.getElementById("pinLoginInput").value = "";
+            openModal("pinLoginModal");
+            setTimeout(() => document.getElementById("pinLoginInput").focus(), 100);
         };
 
-        window.verifyCuratorPin = function(e) {
+        window.submitPinLogin = function(e) {
             e.preventDefault();
-            const pin = document.getElementById("curatorPinInput").value.trim();
-            if (pin === CURATOR_PIN) {
-                isCuratorMode = true;
-                closeModal("pinAuthModal");
-                document.getElementById("curatorConsoleBar").classList.remove("hidden");
-                document.getElementById("mainHeader").classList.remove("top-0");
-                applyCatalogFilters();
-                showToast("Selamat datang! Mode Kurator & Developer aktif.");
+            const entered = document.getElementById("pinLoginInput").value.trim();
+            if (entered === activeCuratorPin) {
+                curatorActive = true;
+                closeModal("pinLoginModal");
+                document.getElementById("curatorBar").classList.remove("hidden");
+                document.getElementById("siteHeader").classList.remove("top-0");
+                document.getElementById("currentPinDisplay").textContent = activeCuratorPin;
+                filterCatalog();
+                renderServices();
+                notifyUser("Selamat datang di Ruang Kurator & Developer!");
             } else {
-                showToast("PIN tidak valid. Akses ditolak.", true);
+                notifyUser("PIN salah! Silakan periksa kembali.", true);
             }
         };
 
-        window.exitCuratorMode = function() {
-            isCuratorMode = false;
-            document.getElementById("curatorConsoleBar").classList.add("hidden");
-            document.getElementById("mainHeader").classList.add("top-0");
-            applyCatalogFilters();
-            showToast("Keluar dari Mode Kurator. Tampilan kembali ke mode publik.");
+        window.logoutCuratorMode = function() {
+            curatorActive = false;
+            document.getElementById("curatorBar").classList.add("hidden");
+            document.getElementById("siteHeader").classList.add("top-0");
+            filterCatalog();
+            renderServices();
+            notifyUser("Berhasil keluar dari Ruang Kurator.");
         };
 
-        // Seed 12 Buku Awal ke Firebase Cloud Firestore
-        window.seedInitialBooksToFirebase = async function() {
-            if (!db || !booksColRef || usingLocalFallback) {
-                allBooks = INITIAL_CATVARI_BOOKS.map((b, i) => ({
-                    ...b,
-                    id: `local-${i + 1}`,
-                    createdAt: Date.now() - i * 1000
-                }));
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allBooks));
-                populateFilterOptions();
-                applyCatalogFilters();
-                showToast("12 Data Buku Awal berhasil dimuat ke penyimpanan lokal.");
+        window.handleChangeCuratorPin = async function(e) {
+            e.preventDefault();
+            const newPin = document.getElementById("newCuratorPinInput").value.trim();
+            if (newPin.length < 4) {
+                notifyUser("PIN minimal 4 karakter.", true);
                 return;
             }
+            activeCuratorPin = newPin;
+            localStorage.setItem("catvari_custom_pin", newPin);
+            document.getElementById("currentPinDisplay").textContent = newPin;
+            document.getElementById("newCuratorPinInput").value = "";
 
-            try {
-                const batch = writeBatch(db);
-                INITIAL_CATVARI_BOOKS.forEach((book, idx) => {
-                    const newRef = doc(booksColRef);
-                    batch.set(newRef, {
-                        ...book,
-                        createdAt: Date.now() - idx * 1000
-                    });
-                });
-                await batch.commit();
-                showToast("Berhasil mengunggah 12 Data Buku Awal ke Firebase Cloud!");
-            } catch (err) {
-                console.error("Seed error:", err);
-                showToast("Gagal menulis ke Firebase. Pastikan Firestore Rules dalam Test Mode.", true);
+            if (db && securityDocRef && !offlineMode) {
+                try {
+                    await setDoc(securityDocRef, { pin: newPin, updatedAt: Date.now() }, { merge: true });
+                    notifyUser(`PIN berhasil diubah menjadi "${newPin}" & tersinkronisasi ke Cloud!`);
+                } catch (err) {
+                    notifyUser(`PIN lokal diubah ke "${newPin}".`);
+                }
+            } else {
+                notifyUser(`PIN berhasil diubah menjadi "${newPin}".`);
             }
         };
 
-        // Form Tambah & Edit Buku
-        window.openBookFormModal = function(bookId = null) {
-            document.getElementById("bookForm").reset();
-            document.getElementById("editBookId").value = "";
-            document.getElementById("bookFormModalTitle").textContent = "Tambah Rekaman Buku Baru";
+        // =====================================================================
+        // CRUD BOOKS, SERVICES, SEEDING & CSV
+        // =====================================================================
+        window.seedInitialAllData = async function() {
+            if (db && booksRef && servicesRef && !offlineMode) {
+                try {
+                    const batch = writeBatch(db);
+                    SEED_BOOKS.forEach((b, idx) => {
+                        batch.set(doc(booksRef), { ...b, createdAt: Date.now() - idx * 1000 });
+                    });
+                    SEED_SERVICES.forEach((s, idx) => {
+                        batch.set(doc(servicesRef), { ...s, createdAt: Date.now() + idx * 1000 });
+                    });
+                    await batch.commit();
+                    closeModal("unifiedToolsModal");
+                    notifyUser("12 Buku & 6 Paket Layanan berhasil diunggah ke Firebase Cloud!");
+                } catch (err) {
+                    notifyUser("Gagal mengunggah data awal ke Firebase.", true);
+                }
+            } else {
+                booksList = SEED_BOOKS.map((b, i) => ({ ...b, id: `local-b-${i}`, createdAt: Date.now() - i * 1000 }));
+                servicesList = SEED_SERVICES.map((s, i) => ({ ...s, id: `local-s-${i}`, createdAt: Date.now() + i * 1000 }));
+                localStorage.setItem(LS_BOOKS, JSON.stringify(booksList));
+                localStorage.setItem(LS_SERVICES, JSON.stringify(servicesList));
+                buildFilterControls();
+                filterCatalog();
+                renderServices();
+                closeModal("unifiedToolsModal");
+                notifyUser("Data awal buku & layanan berhasil dimuat!");
+            }
+        };
+
+        window.openBookModal = function(bookId = null) {
+            document.getElementById("bookEditorForm").reset();
+            document.getElementById("bookIdField").value = "";
+            document.getElementById("bookCoverInput").value = "";
+            refreshImagePreview("bookCoverInput", "bookCoverPreview");
+            document.getElementById("bookEditorHeading").textContent = "Tambah Koleksi Buku & Gambar Sampul";
 
             if (bookId) {
-                const book = allBooks.find(b => b.id === bookId);
+                const book = booksList.find(b => b.id === bookId);
                 if (book) {
-                    document.getElementById("bookFormModalTitle").textContent = "Edit Rekaman Bibliografis";
-                    document.getElementById("editBookId").value = book.id;
-                    document.getElementById("fieldTitle").value = book.title || "";
-                    document.getElementById("fieldAuthor").value = book.author || "";
-                    document.getElementById("fieldIsbn").value = book.isbn || "";
-                    document.getElementById("fieldSubject").value = book.subject || "Pendidikan & Keguruan";
-                    document.getElementById("fieldDdc").value = book.ddc || "";
-                    document.getElementById("fieldYear").value = book.year || 2025;
-                    document.getElementById("fieldPages").value = book.pages || "";
-                    document.getElementById("fieldFormat").value = book.format || "Buku Referensi (Cetak & E-Book)";
-                    document.getElementById("fieldSynopsis").value = book.synopsis || "";
+                    document.getElementById("bookEditorHeading").textContent = "Edit Koleksi Buku & Gambar Sampul";
+                    document.getElementById("bookIdField").value = book.id;
+                    document.getElementById("bookCoverInput").value = book.coverUrl || "";
+                    refreshImagePreview("bookCoverInput", "bookCoverPreview");
+                    document.getElementById("bookTitleInput").value = book.title || "";
+                    document.getElementById("bookAuthorInput").value = book.author || "";
+                    document.getElementById("bookIsbnInput").value = book.isbn || "";
+                    document.getElementById("bookSubjectInput").value = book.subject || "Pendidikan & Keguruan";
+                    document.getElementById("bookDdcInput").value = book.ddc || "";
+                    document.getElementById("bookYearInput").value = book.year || 2025;
+                    document.getElementById("bookPagesInput").value = book.pages || "";
+                    document.getElementById("bookPriceInput").value = book.price || "";
+                    document.getElementById("bookSynopsisInput").value = book.synopsis || "";
                 }
             }
-            openModal("bookFormModal");
+            openModal("bookEditorModal");
         };
 
-        window.handleSaveBook = async function(e) {
+        window.saveBookToCloud = async function(e) {
             e.preventDefault();
-            const editId = document.getElementById("editBookId").value;
-            const payload = {
-                title: document.getElementById("fieldTitle").value.trim(),
-                author: document.getElementById("fieldAuthor").value.trim(),
-                isbn: document.getElementById("fieldIsbn").value.trim(),
-                subject: document.getElementById("fieldSubject").value,
-                ddc: document.getElementById("fieldDdc").value.trim(),
-                year: Number(document.getElementById("fieldYear").value) || 2025,
-                pages: document.getElementById("fieldPages").value.trim(),
-                format: document.getElementById("fieldFormat").value.trim(),
-                synopsis: document.getElementById("fieldSynopsis").value.trim()
+            const id = document.getElementById("bookIdField").value;
+            const data = {
+                coverUrl: document.getElementById("bookCoverInput").value.trim(),
+                title: document.getElementById("bookTitleInput").value.trim(),
+                author: document.getElementById("bookAuthorInput").value.trim(),
+                isbn: document.getElementById("bookIsbnInput").value.trim(),
+                subject: document.getElementById("bookSubjectInput").value,
+                ddc: document.getElementById("bookDdcInput").value.trim(),
+                year: Number(document.getElementById("bookYearInput").value) || 2025,
+                pages: document.getElementById("bookPagesInput").value.trim(),
+                price: document.getElementById("bookPriceInput").value.trim(),
+                synopsis: document.getElementById("bookSynopsisInput").value.trim()
             };
 
-            if (db && booksColRef && !usingLocalFallback) {
+            if (db && booksRef && !offlineMode) {
                 try {
-                    if (editId && !editId.startsWith("seed-preview-")) {
-                        await updateDoc(doc(db, "catvari_books", editId), payload);
-                        showToast("Perubahan rekaman buku tersimpan di Firebase Cloud!");
+                    if (id && !id.startsWith("seed-b-")) {
+                        await updateDoc(doc(db, "catvari_books", id), data);
+                        notifyUser("Data buku & gambar sampul diperbarui di Cloud!");
                     } else {
-                        await addDoc(booksColRef, { ...payload, createdAt: Date.now() });
-                        showToast("Buku baru berhasil ditambahkan ke Firebase Cloud!");
+                        await addDoc(booksRef, { ...data, createdAt: Date.now() });
+                        notifyUser("Buku baru & gambar sampul tersimpan di Cloud!");
                     }
-                    closeModal("bookFormModal");
+                    closeModal("bookEditorModal");
                 } catch (err) {
-                    console.error("Save error:", err);
-                    showToast("Gagal menyimpan ke Firebase. Periksa izin Firestore Rules.", true);
+                    notifyUser("Gagal menyimpan buku ke Firebase.", true);
                 }
             } else {
-                if (editId) {
-                    allBooks = allBooks.map(b => b.id === editId ? { ...b, ...payload } : b);
-                    showToast("Rekaman buku diperbarui.");
+                if (id) {
+                    booksList = booksList.map(b => b.id === id ? { ...b, ...data } : b);
                 } else {
-                    allBooks.unshift({ id: `local-${Date.now()}`, ...payload, createdAt: Date.now() });
-                    showToast("Buku baru ditambahkan.");
+                    booksList.unshift({ id: `local-b-${Date.now()}`, ...data, createdAt: Date.now() });
                 }
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allBooks));
-                populateFilterOptions();
-                applyCatalogFilters();
-                closeModal("bookFormModal");
+                localStorage.setItem(LS_BOOKS, JSON.stringify(booksList));
+                buildFilterControls();
+                filterCatalog();
+                closeModal("bookEditorModal");
+                notifyUser("Data buku tersimpan!");
             }
         };
 
-        window.deleteBookRecord = async function(bookId, title) {
-            if (db && !usingLocalFallback && !bookId.startsWith("seed-preview-")) {
+        window.removeBook = async function(id, title) {
+            if (db && !offlineMode && !id.startsWith("seed-b-")) {
                 try {
-                    await deleteDoc(doc(db, "catvari_books", bookId));
-                    showToast(`Rekaman "${title}" dihapus dari Firebase Cloud.`);
-                } catch (err) {
-                    showToast("Gagal menghapus rekaman dari Firebase.", true);
+                    await deleteDoc(doc(db, "catvari_books", id));
+                    notifyUser(`Buku "${title}" dihapus.`);
+                } catch (e) {
+                    notifyUser("Gagal menghapus buku.", true);
                 }
             } else {
-                allBooks = allBooks.filter(b => b.id !== bookId);
-                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allBooks));
-                populateFilterOptions();
-                applyCatalogFilters();
-                showToast(`Rekaman "${title}" dihapus.`);
+                booksList = booksList.filter(b => b.id !== id);
+                localStorage.setItem(LS_BOOKS, JSON.stringify(booksList));
+                buildFilterControls();
+                filterCatalog();
+                notifyUser(`Buku "${title}" dihapus.`);
             }
         };
 
-        // Export & Import CSV
-        window.exportBooksToCsv = function() {
-            const headers = ["title", "author", "isbn", "subject", "ddc", "year", "pages", "format", "synopsis"];
-            const csvRows = [
-                headers.join(","),
-                ...allBooks.map(b => headers.map(h => `"${String(b[h] || "").replace(/"/g, '""')}"`).join(","))
-            ];
-            const blob = new Blob(["\uFEFF" + csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `Katalog_Catvari_Cipta_${new Date().toISOString().slice(0, 10)}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast("File CSV katalog berhasil diunduh.");
+        window.openServiceModal = function(serviceId = null) {
+            document.getElementById("serviceEditorForm").reset();
+            document.getElementById("serviceIdField").value = "";
+            document.getElementById("servicePosterInput").value = "";
+            refreshImagePreview("servicePosterInput", "servicePosterPreview");
+            document.getElementById("serviceEditorHeading").textContent = "Tambah Katalog Layanan Penerbitan";
+
+            if (serviceId) {
+                const svc = servicesList.find(s => s.id === serviceId);
+                if (svc) {
+                    document.getElementById("serviceEditorHeading").textContent = "Edit Katalog Layanan Penerbitan";
+                    document.getElementById("serviceIdField").value = svc.id;
+                    document.getElementById("servicePosterInput").value = svc.imageUrl || "";
+                    refreshImagePreview("servicePosterInput", "servicePosterPreview");
+                    document.getElementById("serviceTitleInput").value = svc.title || "";
+                    document.getElementById("serviceBadgeInput").value = svc.badge || "";
+                    document.getElementById("servicePriceInput").value = svc.price || "";
+                    document.getElementById("serviceCtaInput").value = svc.ctaText || "Konsultasi Paket Ini";
+                    document.getElementById("serviceDescInput").value = svc.description || "";
+                    document.getElementById("serviceFeaturesInput").value = Array.isArray(svc.features)
+                        ? svc.features.join("\n")
+                        : (svc.features || "");
+                }
+            }
+            openModal("serviceEditorModal");
         };
 
-        window.handleCsvImport = function(event) {
+        window.saveServiceToCloud = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById("serviceIdField").value;
+            const feats = document.getElementById("serviceFeaturesInput").value
+                .split(/\r?\n/)
+                .map(line => line.trim())
+                .filter(Boolean);
+
+            const data = {
+                imageUrl: document.getElementById("servicePosterInput").value.trim(),
+                title: document.getElementById("serviceTitleInput").value.trim(),
+                badge: document.getElementById("serviceBadgeInput").value.trim(),
+                price: document.getElementById("servicePriceInput").value.trim(),
+                ctaText: document.getElementById("serviceCtaInput").value.trim() || "Konsultasi Paket Ini",
+                description: document.getElementById("serviceDescInput").value.trim(),
+                features: feats
+            };
+
+            if (db && servicesRef && !offlineMode) {
+                try {
+                    if (id && !id.startsWith("seed-s-")) {
+                        await updateDoc(doc(db, "catvari_services", id), data);
+                        notifyUser("Paket layanan diperbarui di Cloud!");
+                    } else {
+                        await addDoc(servicesRef, { ...data, createdAt: Date.now() });
+                        notifyUser("Paket layanan baru tersimpan di Cloud!");
+                    }
+                    closeModal("serviceEditorModal");
+                } catch (err) {
+                    notifyUser("Gagal menyimpan paket layanan.", true);
+                }
+            } else {
+                if (id) {
+                    servicesList = servicesList.map(s => s.id === id ? { ...s, ...data } : s);
+                } else {
+                    servicesList.push({ id: `local-s-${Date.now()}`, ...data, createdAt: Date.now() });
+                }
+                localStorage.setItem(LS_SERVICES, JSON.stringify(servicesList));
+                renderServices();
+                closeModal("serviceEditorModal");
+                notifyUser("Paket layanan tersimpan!");
+            }
+        };
+
+        window.removeService = async function(id, title) {
+            if (db && !offlineMode && !id.startsWith("seed-s-")) {
+                try {
+                    await deleteDoc(doc(db, "catvari_services", id));
+                    notifyUser(`Layanan "${title}" dihapus.`);
+                } catch (e) {
+                    notifyUser("Gagal menghapus layanan.", true);
+                }
+            } else {
+                servicesList = servicesList.filter(s => s.id !== id);
+                localStorage.setItem(LS_SERVICES, JSON.stringify(servicesList));
+                renderServices();
+                notifyUser(`Layanan "${title}" dihapus.`);
+            }
+        };
+
+        window.exportCatalogCsv = function() {
+            const cols = ["title", "author", "isbn", "subject", "ddc", "year", "pages", "price", "synopsis"];
+            const rows = [
+                cols.join(","),
+                ...booksList.map(b => cols.map(c => `"${String(b[c] || "").replace(/"/g, '""')}"`).join(","))
+            ];
+            const blob = new Blob(["\uFEFF" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `Katalog_Catvari_Cipta_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            notifyUser("File CSV katalog berhasil diunduh.");
+        };
+
+        window.handleBulkCsvImport = function(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = async function(e) {
                 const lines = e.target.result.split(/\r?\n/).filter(l => l.trim());
                 if (lines.length < 2) {
-                    showToast("File CSV kosong atau format tidak sesuai.", true);
+                    notifyUser("Format file CSV kosong atau tidak sesuai.", true);
                     return;
                 }
-                const imported = [];
+                const parsed = [];
                 for (let i = 1; i < lines.length; i++) {
-                    const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || lines[i].split(",");
-                    const clean = cols.map(c => c.replace(/^"|"$/g, "").replace(/""/g, '"').trim());
+                    const cells = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || lines[i].split(",");
+                    const clean = cells.map(c => c.replace(/^"|"$/g, "").replace(/""/g, '"').trim());
                     if (clean[0]) {
-                        imported.push({
+                        parsed.push({
                             title: clean[0],
                             author: clean[1] || "Tim Penulis Catvari",
                             isbn: clean[2] || "978-623-XXXX-XX-X",
                             subject: clean[3] || "Pendidikan & Keguruan",
                             ddc: clean[4] || "001",
                             year: Number(clean[5]) || 2025,
-                            pages: clean[6] || "xii + 150 hlm",
-                            format: clean[7] || "Buku Referensi",
+                            pages: clean[6] || "150 hlm",
+                            price: clean[7] || "Rp 75.000",
+                            coverUrl: "",
                             synopsis: clean[8] || "Terbitan resmi Penerbit Catvari Cipta."
                         });
                     }
                 }
-                if (db && booksColRef && !usingLocalFallback) {
+                if (db && booksRef && !offlineMode) {
                     const batch = writeBatch(db);
-                    imported.forEach((item, idx) => {
-                        batch.set(doc(booksColRef), { ...item, createdAt: Date.now() - idx * 500 });
+                    parsed.forEach((item, idx) => {
+                        batch.set(doc(booksRef), { ...item, createdAt: Date.now() - idx * 500 });
                     });
                     await batch.commit();
-                    showToast(`${imported.length} buku berhasil diimpor ke Firebase Cloud!`);
+                    closeModal("unifiedToolsModal");
+                    notifyUser(`${parsed.length} rekaman buku berhasil diimpor ke Firebase Cloud!`);
                 } else {
-                    imported.forEach((item, idx) => {
-                        allBooks.unshift({ id: `csv-${Date.now()}-${idx}`, ...item, createdAt: Date.now() - idx * 500 });
+                    parsed.forEach((item, idx) => {
+                        booksList.unshift({ id: `csv-${Date.now()}-${idx}`, ...item, createdAt: Date.now() - idx * 500 });
                     });
-                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(allBooks));
-                    populateFilterOptions();
-                    applyCatalogFilters();
-                    showToast(`${imported.length} buku berhasil diimpor.`);
+                    localStorage.setItem(LS_BOOKS, JSON.stringify(booksList));
+                    buildFilterControls();
+                    filterCatalog();
+                    closeModal("unifiedToolsModal");
+                    notifyUser(`${parsed.length} rekaman buku berhasil diimpor.`);
                 }
                 event.target.value = "";
             };
             reader.readAsText(file);
         };
 
-        // UI Navigation & Utility Helpers
-        window.switchTab = function(tabName) {
-            document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
-            const target = document.getElementById(`section-${tabName}`);
+        // =====================================================================
+        // UI HELPERS
+        // =====================================================================
+        window.switchTab = function(tab) {
+            document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
+            const target = document.getElementById(`view-${tab}`);
             if (target) target.classList.remove("hidden");
 
-            document.querySelectorAll(".nav-tab").forEach(btn => {
-                btn.className = "nav-tab px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer";
-                const icon = btn.querySelector("i");
-                if (icon) icon.classList.remove("text-brand-orange");
+            document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+                btn.className = "nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold text-navy-800 hover:bg-white transition cursor-pointer";
+                const ic = btn.querySelector("i");
+                if (ic) ic.classList.remove("text-brand-orange");
             });
 
-            const activeNav = document.getElementById(`nav-${tabName}`);
-            if (activeNav) {
-                activeNav.className = "nav-tab active px-4 py-2 rounded-lg text-sm font-semibold transition bg-navy-900 text-white shadow-xs cursor-pointer";
-                const icon = activeNav.querySelector("i");
-                if (icon) icon.classList.add("text-brand-orange");
+            const activeBtn = document.getElementById(`tabBtn-${tab}`);
+            if (activeBtn) {
+                activeBtn.className = "nav-tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition bg-navy-900 text-white shadow-xs cursor-pointer";
+                const ic = activeBtn.querySelector("i");
+                if (ic) ic.classList.add("text-brand-orange");
             }
         };
 
-        window.toggleMobileNav = function() {
-            document.getElementById("mobileNavMenu").classList.toggle("hidden");
+        window.toggleMobileDrawer = function() {
+            document.getElementById("mobileNavDrawer").classList.toggle("hidden");
         };
 
         window.openModal = function(id) {
@@ -1622,37 +1990,36 @@
             el.classList.remove("flex");
         };
 
-        window.copyTextToClipboard = function(text, successMsg) {
-            const textarea = document.createElement("textarea");
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
+        window.copyCitationText = function(text, msg) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
             document.execCommand("copy");
-            document.body.removeChild(textarea);
-            showToast(successMsg);
+            document.body.removeChild(ta);
+            notifyUser(msg);
         };
 
-        window.showToast = function(msg, isError = false) {
-            const toast = document.getElementById("toastNotification");
-            const icon = document.getElementById("toastIcon");
-            const text = document.getElementById("toastMessage");
-            text.textContent = msg;
+        window.notifyUser = function(msg, isError = false) {
+            const toast = document.getElementById("appToast");
+            const icon = document.getElementById("appToastIcon");
+            document.getElementById("appToastMsg").textContent = msg;
             icon.className = isError ? "fa-solid fa-circle-exclamation text-rose-400" : "fa-solid fa-circle-check text-emerald-400";
             toast.classList.remove("hidden");
             toast.classList.add("flex");
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
+            clearTimeout(window.__toastTimeout);
+            window.__toastTimeout = setTimeout(() => {
                 toast.classList.add("hidden");
                 toast.classList.remove("flex");
             }, 3500);
         };
 
-        // Boot Application
         window.addEventListener("DOMContentLoaded", () => {
-            initBranchDirectory();
-            initRealtimeCatalog();
-            checkUrlAdminParam();
+            initBranches();
+            connectCloudFirestore();
+            checkAdminQueryParam();
         });
     </script>
 </body>
 </html>
+```
